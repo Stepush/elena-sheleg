@@ -1,10 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageIntro from '../components/PageIntro.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 ---
-<Layout title="Обо мне"><PageIntro label="Обо мне" title="Давайте" accent="познакомимся." description="Я Елена Шелег. Мне важно, чтобы забота о питании находила место в вашей настоящей жизни."/>
+<Layout title="Обо мне">
+ <section class="page-intro about-intro" aria-labelledby="about-title">
+  <div class="container">
+   <div class="breadcrumb"><a href="/">Главная</a><span aria-hidden="true">/</span><span>Обо мне</span></div>
+   <div class="about-intro-grid">
+    <div class="about-intro-copy">
+     <span class="eyebrow">ЕЛЕНА ШЕЛЕГ / ОБО МНЕ</span>
+     <h1 id="about-title">Давайте<br/><em>познакомимся.</em></h1>
+     <p>Я Елена Шелег. Мне важно, чтобы забота о питании находила место в вашей настоящей жизни.</p>
+    </div>
+    <figure class="about-portrait">
+     <img src="/images/elena-sheleg-portrait.jpg" alt="Елена Шелег" width="1024" height="1536" loading="eager" fetchpriority="high"/>
+    </figure>
+   </div>
+  </div>
+ </section>
  <section class="section"><div class="container prose-grid"><span class="eyebrow">МОЯ ФИЛОСОФИЯ</span><div class="prose" data-reveal><p class="lead">За одной и той же жалобой у разных людей могут стоять совершенно разные причины.</p><p>Я не верю в универсальные схемы и волшебные таблетки. Для меня важно разобраться в ситуации: как вы питаетесь, как живёте, что вас беспокоит и что действительно можно изменить.</p><p>Я люблю докапываться до деталей, искать взаимосвязи и объяснять сложные вещи простым языком. А главное — находить решения, которые можно применять в обычной жизни.</p><div class="stat-row"><div><strong>3+</strong><p>года практического<br/>опыта</p></div><div><strong>100+</strong><p>клиентов</p></div><div><strong>2000+</strong><p>часов профессионального<br/>обучения</p></div></div></div></div></section>
  <section class="section manifesto"><div class="container manifesto-grid"><div class="editorial-art" data-reveal><img src="/images/pomegranate.webp" alt="Фактура граната в мягком боковом свете" width="1536" height="1024" loading="lazy"/><span class="art-label">ВНИМАНИЕ К ДЕТАЛЯМ. УВАЖЕНИЕ К ЦЕЛОМУ.</span></div><div data-reveal><span class="eyebrow">ЛИЧНОЕ</span><h2>И ещё я мама<br/><em>троих детей.</em></h2><p>Я прекрасно знаю, каково это — пытаться всё успеть, придумывать, чем накормить семью, и находить время для себя, когда кажется, что его просто нет.</p><p>Поэтому я за здоровое питание без фанатизма, многочасового стояния у плиты и необходимости готовить каждому члену семьи отдельное блюдо.</p></div></div></section>
  <section class="section"><div class="container prose-grid"><span class="eyebrow">ПРОФЕССИОНАЛЬНЫЙ ИНТЕРЕС</span><div class="prose" data-reveal><h2>Питание, кожа<br/><em>и здоровье волос.</em></h2><p>Трихология — ещё одно направление, которому я посвятила немало времени и обучения. Меня особенно интересует связь питания, нутритивного статуса и здоровья волос.</p><p>Поэтому в вопросах выпадения волос я могу посмотреть на ситуацию со стороны питания и ежедневного ухода за кожей головы.</p><div class="pull-quote">Сложное — объяснить.<br/>Важное — заметить.<br/><em>Изменения — вписать в жизнь.</em></div><p>Постоянно слежу за последними новостями в сфере нутрициологии и трихологии и продолжаю профессиональное обучение.</p><a class="text-link" href="/services/">Посмотреть форматы работы <span aria-hidden="true">↗</span></a></div></div></section><ContactBlock/>
 </Layout>
+
+<style>
+ .about-intro{padding:38px 0 64px;overflow:hidden}
+ .about-intro .breadcrumb{margin-bottom:30px}
+ .about-intro-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+ .about-intro-copy{padding-bottom:30px}
+ .about-intro h1{font-size:clamp(60px,6.3vw,96px)}
+ .about-intro p{max-width:420px;margin-top:30px;line-height:1.9}
+ .about-portrait{position:relative;width:100%;max-width:430px;margin:0 0 0 auto}
+ .about-portrait::before{content:'';position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(220,166,179,.3);pointer-events:none}
+ .about-portrait img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+ @media(max-width:960px){.about-intro-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:35px}.about-intro h1{font-size:clamp(54px,7vw,68px)}}
+ @media(max-width:600px){.about-intro{padding:30px 0 48px}.about-intro .breadcrumb{margin-bottom:32px}.about-intro-grid{grid-template-columns:1fr;gap:32px}.about-intro-copy{padding:0}.about-intro h1{font-size:clamp(46px,11vw,65px)}.about-intro p{margin-top:24px;max-width:390px}.about-portrait{max-width:380px;margin:0 auto 0 0;width:calc(100% - 12px)}.about-portrait::before{inset:12px -12px -12px 12px}}
+</style>
