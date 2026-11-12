@@ -1,0 +1,45 @@
+[vite] connected.
+12:09:46 [types] Generated 2ms
+[vite] connected.
+12:09:46 [vite] Re-optimizing dependencies because vite config has changed
+ astro  v6.4.8 ready in 3901 ms
+┃ Local    http://127.0.0.1:4321/
+12:09:46 watching for file changes...
+12:09:48 [200] / 70ms
+12:09:58 [200] / 14ms
+12:10:23 [200] /contact/ 33ms
+12:10:34 [200] /services/ 22ms
+12:10:42 [200] /about/ 31ms
+12:10:59 [200] / 9ms
+12:14:57 [watch] /src/styles/global.css
+12:16:52 [200] / 27ms
+12:19:15 [watch] src/layouts/Layout.astro
+12:19:16 [200] / 32ms
+12:20:27 [200] /about/ 26ms
+12:20:28 [200] /services/ 20ms
+12:20:29 [200] /results/ 18ms
+12:20:31 [200] /resources/ 17ms
+12:20:31 [200] /contact/ 28ms
+12:20:36 [200] / 10ms
+12:20:40 [200] /about/ 9ms
+12:20:41 [200] / 10ms
+12:20:42 [200] /about/ 9ms
+12:20:43 [200] / 9ms
+12:26:07 [200] / 30ms
+12:27:09 [200] / 5ms
+12:28:26 [watch] /src/styles/global.css
+12:28:28 [200] / 37ms
+12:28:29 [200] / 8ms
+12:29:59 [200] /contact/ 28ms
+12:35:45 [watch] src/layouts/Layout.astro
+12:35:45 [watch] src/pages/contact.astro
+12:35:50 [watch] src/pages/contact.astro
+12:36:38 [watch] /src/styles/global.css
+12:37:39 [200] / 61ms
+12:38:11 [watch] /src/styles/global.css
+12:38:23 [301] /contact/ 15ms
+12:38:23 [200] / 37ms
+12:40:00 [watch] src/components/BookingModal.astro
+12:40:00 [200] / 36ms
+12:40:00 [200] / 37ms
+12:40:24 [200] /services/ 33ms

@@ -1,0 +1,12 @@
+12:35:45 [ERROR] [UnhandledRejection] Astro detected an unhandled rejection. Here's the stack trace:
+Error: EPERM: operation not permitted, open 'D:\Codex\Personal Website\elena-sheleg\src\pages\contact.astro'
+    at async open (node:internal/fs/promises:1345:25)
+    at async Object.readFile (node:internal/fs/promises:2003:14)
+    at async file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/astro@6.4.8_rollup@4.68.2/node_modules/astro/dist/core/routing/create-manifest.js:494:25
+  Hint:
+    Make sure your promises all have an `await` or a `.catch()` handler.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/unhandled-rejection/
+  Stack trace:
+    at async open (node:internal/fs/promises:1345:25)
+    [...] See full stack trace in the browser, or rerun with --verbose.

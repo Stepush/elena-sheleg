@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import {site} from '../data/site';
+---
+<Layout title="Информация и условия записи"><PageIntro label="Информация" title="Прозрачно" accent="и по существу."/>
+ <section class="section"><div class="container prose-grid"><span class="eyebrow">ИНФОРМАЦИЯ ОБ ИСПОЛНИТЕЛЕ</span><div class="prose"><h2>Елена Шелег</h2><p>Индивидуальный предприниматель Шелег Елена Владимировна.<br/>УНП 693279280.</p><p>Юридический адрес: 222831, Минская область, Пуховичский район, д. Заречье.</p><p>Свидетельство о регистрации от 16.02.2026, выдано Пуховичским районным исполнительным комитетом.</p><h3>Запись и оплата</h3><p>Стоимость услуг на сайте указана в белорусских рублях (BYN). Для записи свяжитесь со мной: до начала работы согласуем формат, время, порядок оплаты и условия отмены или возврата.</p><p>Оплата непосредственно на этом сайте не принимается.</p><h3>Контакты</h3><p><a href={`tel:${site.phoneLink}`}>{site.phone}</a><br/><a href={`mailto:${site.email}`}>{site.email}</a></p><h3>Обращение через сайт</h3><p>Для записи выберите удобный мессенджер в окне связи. Сообщение вы отправляете самостоятельно в выбранном сервисе. На сайте не используются аналитические и рекламные трекеры.</p><button class="text-link" type="button" data-booking aria-haspopup="dialog" aria-controls="booking-modal">Перейти к записи <span aria-hidden="true">↗</span></button></div></div></section>
+</Layout>

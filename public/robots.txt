@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elena-sheleg-nutrition.toastyitem16.chatgpt.site/sitemap.xml

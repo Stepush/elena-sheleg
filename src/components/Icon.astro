@@ -1,0 +1,5 @@
+---
+const {name='leaf',size=32} = Astro.props;
+const paths: Record<string,string> = {leaf:'M8 28C2 14 16 5 32 3c1 19-8 30-21 26M7 33 28 10M14 24l-1-9m7 3 8-1',circle:'M21 3c-4 7 7 9 7 16s-6 12-13 9-5-11-11-9M9 35c-3-6-7-12-3-16 4-5 10 0 13-3 3-4-3-7-2-13',flower:'M20 24c-16 0-15-12-9-13-1-9 11-11 13-3 9-5 15 6 8 11 6 7-4 14-10 9M20 24v13m-6-5h12',drop:'M20 3S8 18 8 25a12 12 0 0 0 24 0C32 18 20 3 20 3Zm0 10v15',spark:'m23 2-17 22h12l-2 14 18-23H22l1-13Z',sun:'M20 11a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM20 2v4m0 28v4M2 20h4m28 0h4M7 7l3 3m20 20 3 3M7 33l3-3m20-20 3-3'};
+---
+<svg width={size} height={size} viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name] || paths.leaf}/></svg>

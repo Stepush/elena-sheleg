@@ -1,0 +1,45 @@
+---
+import { bookingLinks } from '../data/site';
+---
+<dialog id="booking-modal" class="booking-modal" aria-labelledby="booking-title" aria-describedby="booking-description">
+ <button type="button" class="booking-close" aria-label="Закрыть окно записи" autofocus>×</button>
+ <span class="eyebrow">НАЧНЁМ С ДИАЛОГА</span>
+ <h2 id="booking-title">Запись<br/><em>на консультацию.</em></h2>
+ <p id="booking-description">Выберите удобный способ связи — обсудим ваш запрос и время встречи.</p>
+ <div class="booking-links">
+  {bookingLinks.map(({name, href, symbol}) => <a href={href} target="_blank" rel="noopener noreferrer"><span class="booking-icon" aria-hidden="true">{symbol}</span><span>{name}</span><span class="booking-arrow" aria-hidden="true">↗</span></a>)}
+ </div>
+ <p class="booking-note small">Ссылки временные — скоро здесь появятся контакты Елены.</p>
+</dialog>
+<script>
+ const dialog = document.querySelector<HTMLDialogElement>('#booking-modal');
+ let trigger: HTMLElement | null = null;
+ function openBooking(element: HTMLElement | null) {
+  if (!dialog || dialog.open) return;
+  trigger = element;
+  dialog.showModal();
+  document.documentElement.classList.add('booking-open');
+ }
+ document.querySelectorAll<HTMLElement>('[data-booking]').forEach(element => {
+  element.addEventListener('click', () => openBooking(element));
+ });
+ dialog?.querySelector('.booking-close')?.addEventListener('click', () => dialog.close());
+ let backdropPress = false;
+ function outside(event: PointerEvent | MouseEvent) {
+  if (!dialog) return false;
+  const rect = dialog.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+ }
+ dialog?.addEventListener('pointerdown', event => { backdropPress = event.target === dialog && outside(event); });
+ dialog?.addEventListener('click', event => {
+  if (backdropPress && event.target === dialog && outside(event)) dialog.close();
+  backdropPress = false;
+ });
+ dialog?.addEventListener('close', () => {
+  document.documentElement.classList.remove('booking-open');
+  const focusTarget = trigger?.getClientRects().length ? trigger : document.querySelector<HTMLElement>('.menu-toggle');
+  focusTarget?.focus();
+ });
+ // Keep existing contact bookmarks working without a separate booking page.
+ if (location.hash === '#booking') openBooking(null);
+</script>
