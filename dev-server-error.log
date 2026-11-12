@@ -10,3 +10,87 @@ Error: EPERM: operation not permitted, open 'D:\Codex\Personal Website\elena-she
   Stack trace:
     at async open (node:internal/fs/promises:1345:25)
     [...] See full stack trace in the browser, or rerun with --verbose.
+12:44:13 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+12:44:14 [ERROR] Error: Failed to load url /src/components/BookingModal.astro (resolved id: D:/Codex/Personal Website/elena-sheleg/src/components/BookingModal.astro) in D:/Codex/Personal Website/elena-sheleg/src/layouts/Layout.astro. Does the file exist?
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async fetchModule (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:34243:15)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+    at async EventEmitter.listenerForInvokeHandler (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26139:13)
+12:44:14 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+12:44:37 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    [...] See full stack trace in the browser, or rerun with --verbose.
+12:44:37 [ERROR] Error: Failed to load url /src/components/BookingModal.astro (resolved id: D:/Codex/Personal Website/elena-sheleg/src/components/BookingModal.astro) in D:/Codex/Personal Website/elena-sheleg/src/layouts/Layout.astro. Does the file exist?
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async fetchModule (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:34243:15)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+    at async EventEmitter.listenerForInvokeHandler (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26139:13)
+12:44:37 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+12:44:39 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    [...] See full stack trace in the browser, or rerun with --verbose.
+12:44:39 [ERROR] Error: Failed to load url /src/components/BookingModal.astro (resolved id: D:/Codex/Personal Website/elena-sheleg/src/components/BookingModal.astro) in D:/Codex/Personal Website/elena-sheleg/src/layouts/Layout.astro. Does the file exist?
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async fetchModule (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:34243:15)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+    at async EventEmitter.listenerForInvokeHandler (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26139:13)
+12:44:39 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+12:44:59 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    [...] See full stack trace in the browser, or rerun with --verbose.
+12:44:59 [ERROR] Error: Failed to load url /src/components/BookingModal.astro (resolved id: D:/Codex/Personal Website/elena-sheleg/src/components/BookingModal.astro) in D:/Codex/Personal Website/elena-sheleg/src/layouts/Layout.astro. Does the file exist?
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async fetchModule (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:34243:15)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)
+    at async EventEmitter.listenerForInvokeHandler (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26139:13)
+12:44:59 [ERROR] Could not import `/src/components/BookingModal.astro`.
+  Hint:
+    This is often caused by a typo in the import path. Please make sure the file exists.
+  Error reference:
+    https://docs.astro.build/en/reference/errors/failed-to-load-module-ssr/
+  Stack trace:
+    at loadAndTransform (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:22907:33)
+    at async handleInvoke (file:///D:/Codex/Personal%20Website/elena-sheleg/node_modules/.pnpm/vite@7.3.8/node_modules/vite/dist/node/chunks/config.js:26084:21)

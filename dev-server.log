@@ -43,3 +43,10 @@
 12:40:00 [200] / 36ms
 12:40:00 [200] / 37ms
 12:40:24 [200] /services/ 33ms
+12:44:13 [watch] src/components/BookingModal.astro
+12:45:20 [watch] /src/styles/global.css
+12:45:20 [watch] src/layouts/Layout.astro
+12:45:20 [watch] src/pages/contact.astro
+12:45:20 [200] / 31ms
+12:46:15 [watch] /src/styles/global.css
+12:46:55 [200] / 27ms

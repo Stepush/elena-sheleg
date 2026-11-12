@@ -1,10 +1,10 @@
 export const site = { name: 'Елена Шелег', phone: '+375 29 704-83-39', phoneLink: '+375297048339', email: 'sheleg.official@gmail.com', whatsapp: 'https://wa.me/375297048339' };
 // Temporary demo links; replace these with Elena's accounts before launch.
 export const bookingLinks = [
- {name:'Telegram', href:'https://t.me/example', symbol:'↗'},
- {name:'Viber', href:'viber://chat?number=%2B375290000000', symbol:'☎'},
- {name:'WhatsApp', href:'https://wa.me/375290000000', symbol:'◌'},
- {name:'Instagram', href:'https://www.instagram.com/example/', symbol:'◎'}
+ {name:'Telegram', href:'https://t.me/example'},
+ {name:'Viber', href:'viber://chat?number=%2B375290000000'},
+ {name:'WhatsApp', href:'https://wa.me/375290000000'},
+ {name:'Instagram', href:'https://www.instagram.com/example/'}
 ];
 export const services = [
  {id:'consultation', number:'01', name:'Консультация', category:'ПЕРВЫЙ ШАГ', price:100, duration:'Онлайн · до 60 минут', description:'Разобраться в своём питании и понять, с чего начать.', includes:['Анализ анкеты и дневника питания за 3 дня','Индивидуальная онлайн-встреча','Оценка рациона, режима и пищевых привычек','Персональные рекомендации и письменное резюме','Гайд с рецептами под ваш запрос'], result:'Понимание своего рациона и конкретные первые шаги.', note:'Письменное резюме и гайд — в течение 7 дней после встречи.'},
