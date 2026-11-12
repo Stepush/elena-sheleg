@@ -12,3 +12,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.will-reveal{opacity:1;transform:none}}
 .header-inner>.booking-socials{margin-left:auto}.prose>.booking-socials{margin-top:24px}.service-booking{align-items:flex-end}.hero #booking{scroll-margin-top:140px}
 @media(max-width:600px){.header-inner{height:auto;min-height:126px;display:grid;grid-template-columns:1fr auto;gap:12px 18px;padding-block:14px}.header-inner>.brand{grid-column:1;grid-row:1}.header-inner>.menu-toggle{grid-column:2;grid-row:1}.header-inner>.booking-socials{grid-column:1/-1;grid-row:2;margin:0;flex-direction:row;align-items:center;justify-content:center}.hero{padding-top:175px}.section-after>.booking-socials{margin-top:22px}}
+
+#directions .section-after{align-items:baseline}
