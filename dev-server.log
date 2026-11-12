@@ -50,3 +50,6 @@
 12:45:20 [200] / 31ms
 12:46:15 [watch] /src/styles/global.css
 12:46:55 [200] / 27ms
+12:53:59 [watch] /src/styles/global.css
+12:53:59 [watch] /src/components/BookingLinks.astro?astro&type=style&index=0&lang.css
+12:53:59 [200] / 41ms
