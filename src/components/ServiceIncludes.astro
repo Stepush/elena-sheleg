@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<ul class="service-includes">
+ {items.map(item => <li class:list={{'service-extra': item === '+', 'service-gift': item.startsWith('Подарок: ')}}>
+  {item === '+' ? <span class="service-plus" aria-label="Дополнительно">+</span> : item.startsWith('Подарок: ') ? <><span class="gift-icon" role="img" aria-label="Подарок"><Icon name="gift" size={23}/></span><span>{item.slice('Подарок: '.length)}</span></> : item}
+ </li>)}
+</ul>
