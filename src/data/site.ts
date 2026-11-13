@@ -1,4 +1,16 @@
 export const site = { name: 'Елена Шелег', phone: '+375 29 704-83-39', phoneLink: '+375297048339', email: 'sheleg.official@gmail.com', whatsapp: 'https://wa.me/375297048339' };
+// Add PDF paths and messenger URLs here when the owner supplies them.
+export const footerDocuments: { name: string; href: string | null }[] = [
+ {name:'Договор публичной оферты', href:null},
+ {name:'Политика конфиденциальности', href:null},
+ {name:'Согласие на обработку персональных данных', href:null}
+];
+export const footerMessengers: { name: string; href: string | null }[] = [
+ {name:'Telegram', href:null},
+ {name:'Viber', href:null},
+ {name:'Instagram Direct', href:null},
+ {name:'WhatsApp', href:null}
+];
 // Temporary demo links; replace these with Elena's accounts before launch.
 export const bookingLinks = [
  {name:'Telegram', href:'https://t.me/example'},
