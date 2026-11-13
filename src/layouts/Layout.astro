@@ -37,8 +37,8 @@ const current = Astro.url.pathname;
   </div>
   <div class="footer-contacts">
    <a class="footer-email" href={`mailto:${site.email}`}>E-mail: {site.email}</a>
-   <div class="footer-messengers" role="group" aria-label="Мессенджеры">
-    {footerMessengers.map(({name,href}) => href ? <a href={href} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a> : <span class="footer-pending" aria-disabled="true" title="Ссылка будет добавлена позже">{name}</span>)}
+   <div class="footer-messengers">
+    <BookingLinks compact footer links={footerMessengers}/>
    </div>
   </div>
  </div></footer>

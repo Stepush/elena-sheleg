@@ -8,8 +8,8 @@ export const footerDocuments: { name: string; href: string | null }[] = [
 export const footerMessengers: { name: string; href: string | null }[] = [
  {name:'Telegram', href:null},
  {name:'Viber', href:null},
- {name:'Instagram Direct', href:null},
- {name:'WhatsApp', href:null}
+ {name:'WhatsApp', href:null},
+ {name:'Instagram', href:null}
 ];
 // Temporary demo links; replace these with Elena's accounts before launch.
 export const bookingLinks = [
