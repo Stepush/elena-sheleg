@@ -13,7 +13,7 @@ import ContactBlock from '../components/ContactBlock.astro';
      <p>Я Елена Шелег. Мне важно, чтобы забота о питании находила место в вашей настоящей жизни.</p>
     </div>
     <figure class="about-portrait">
-     <img src="/images/elena-sheleg-portrait-transparent.png" alt="Елена Шелег" width="1024" height="1536" loading="eager" fetchpriority="high"/>
+     <img src="/images/elena-sheleg-portrait-color.png" alt="Елена Шелег" width="1024" height="1536" loading="eager" fetchpriority="high"/>
     </figure>
    </div>
   </div>
@@ -24,14 +24,15 @@ import ContactBlock from '../components/ContactBlock.astro';
 </Layout>
 
 <style>
- .about-intro{padding:38px 0 0;overflow:hidden}
+ .about-intro{padding:38px 0 64px;overflow:hidden}
  .about-intro .breadcrumb{margin-bottom:30px}
  .about-intro-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
- .about-intro-copy{padding-bottom:64px}
+ .about-intro-copy{padding-bottom:30px}
  .about-intro h1{font-size:clamp(60px,6.3vw,96px)}
  .about-intro p{max-width:420px;margin-top:30px;line-height:1.9}
- .about-portrait{position:relative;width:100%;max-width:430px;margin:0 0 0 auto;align-self:end}
- .about-portrait img{position:relative;width:100%;height:auto}
+ .about-portrait{position:relative;width:100%;max-width:430px;margin:0 0 0 auto}
+ .about-portrait::before{content:'';position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(220,166,179,.3);pointer-events:none}
+ .about-portrait img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
  @media(max-width:960px){.about-intro-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:35px}.about-intro h1{font-size:clamp(54px,7vw,68px)}}
- @media(max-width:600px){.about-intro{padding:30px 0 0}.about-intro .breadcrumb{margin-bottom:32px}.about-intro-grid{grid-template-columns:1fr;gap:16px}.about-intro-copy{padding:0}.about-intro h1{font-size:clamp(46px,11vw,65px)}.about-intro p{margin-top:24px;max-width:390px}.about-portrait{max-width:350px;margin:0 auto;width:100%}}
+ @media(max-width:600px){.about-intro{padding:30px 0 48px}.about-intro .breadcrumb{margin-bottom:32px}.about-intro-grid{grid-template-columns:1fr;gap:32px}.about-intro-copy{padding:0}.about-intro h1{font-size:clamp(46px,11vw,65px)}.about-intro p{margin-top:24px;max-width:390px}.about-portrait{max-width:380px;margin:0 auto 0 0;width:calc(100% - 12px)}.about-portrait::before{inset:12px -12px -12px 12px}}
 </style>
