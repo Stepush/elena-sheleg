@@ -10,7 +10,6 @@ import '@fontsource/cormorant-garamond/cyrillic-400-italic.css';
 import '@fontsource/cormorant-garamond/latin-400-italic.css';
 import '../styles/global.css';
 import '../styles/booking.css';
-import {site} from '../data/site';
 const { title='Осознанное питание и хорошее самочувствие', description='Елена Шелег. Индивидуальные онлайн-консультации по питанию, персональные программы и сопровождение. Системный подход с вниманием к вам.', home=false } = Astro.props;
 const nav = [['Обо мне','/about/'],['Услуги','/services/'],['Результаты','/results/'],['Материалы','/resources/']];
 const current = Astro.url.pathname;
@@ -21,7 +20,7 @@ const current = Astro.url.pathname;
  <header class:list={['site-header',home && 'header-home']}><div class="container header-inner"><a class="brand" href="/" aria-label="Елена Шелег — главная"><span class="brand-name">ЕЛЕНА ШЕЛЕГ</span></a><nav aria-label="Основная навигация" class="desktop-nav">{nav.map(([label,href])=><a href={href} aria-current={current.startsWith(href)?'page':undefined}>{label}</a>)}</nav><BookingLinks compact/><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span></button></div>
  <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильная навигация" hidden>{[['Главная','/'],...nav].map(([label,href],i)=><a href={href}><span class="small">0{i+1}</span>{label}<span aria-hidden="true">↗</span></a>)}</nav></header>
  <main id="main"><slot/></main>
- <footer class="site-footer"><div class="container"><div class="footer-top">
+ <footer class="site-footer"><div class="container">
   <div class="footer-identity">
    <section class="footer-legal" aria-labelledby="footer-information-title">
     <h2 id="footer-information-title">Информация</h2>
@@ -31,7 +30,7 @@ const current = Astro.url.pathname;
     <p>УНП 693279280</p>
    </section>
   </div>
-  <div class="footer-links">{nav.map(([label,href])=><a href={href}>{label}</a>)}</div><div class="footer-contact"><a href={`tel:${site.phoneLink}`}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><span>Консультации онлайн · ПН–СБ</span></div></div><div class="footer-bottom"><p>© {new Date().getFullYear()} Елена Шелег</p><a href="/information/">Информация и условия записи ↗</a><span>С вниманием к вашей жизни</span></div></div></footer>
+ </div></footer>
  <script>
   const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
   const menu = document.querySelector<HTMLElement>('#mobile-menu');
