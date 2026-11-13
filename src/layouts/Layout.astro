@@ -12,14 +12,15 @@ import '../styles/global.css';
 import '../styles/booking.css';
 import { site, footerDocuments, footerMessengers } from '../data/site';
 const { title='Осознанное питание и хорошее самочувствие', description='Елена Шелег. Индивидуальные онлайн-консультации по питанию, персональные программы и сопровождение. Системный подход с вниманием к вам.', home=false } = Astro.props;
-const nav = [['Обо мне','/about/'],['Услуги','/services/'],['Результаты','/results/'],['Материалы','/resources/']];
+const nav = [['Главная','/'],['Обо мне','/about/'],['Образование','/education/'],['Услуги','/services/'],['Отзывы','/results/'],['Материалы','/resources/']];
 const current = Astro.url.pathname;
+const isCurrent = (href: string) => href === '/' ? current === '/' : current.startsWith(href);
 ---
 <!doctype html><html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#48151e"/><meta name="description" content={description}/><title>{title} — Елена Шелег</title><link rel="canonical" href={new URL(current,Astro.site)}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><meta property="og:title" content={`${title} — Елена Шелег`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:locale" content="ru_RU"/><meta property="og:image" content={new URL('/images/pomegranate.png',Astro.site)}/>{home && <link rel="preload" as="image" href="/images/pomegranate.webp"/>}</head>
 <body class:list={[home && 'home-page']}>
  <a href="#main" class="skip-link">Перейти к содержанию</a>
- <header class:list={['site-header',home && 'header-home']}><div class="container header-inner"><a class="brand" href="/" aria-label="Елена Шелег — главная"><span class="brand-name">ЕЛЕНА ШЕЛЕГ</span></a><nav aria-label="Основная навигация" class="desktop-nav">{nav.map(([label,href])=><a href={href} aria-current={current.startsWith(href)?'page':undefined}>{label}</a>)}</nav><BookingLinks compact/><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span></button></div>
- <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильная навигация" hidden>{[['Главная','/'],...nav].map(([label,href],i)=><a href={href}><span class="small">0{i+1}</span>{label}<span aria-hidden="true">↗</span></a>)}</nav></header>
+ <header class:list={['site-header',home && 'header-home']}><div class="container header-inner"><a class="brand" href="/" aria-label="Елена Шелег — главная"><span class="brand-name">ЕЛЕНА ШЕЛЕГ</span></a><nav aria-label="Основная навигация" class="desktop-nav">{nav.map(([label,href])=><a href={href} aria-current={isCurrent(href)?'page':undefined}>{label}</a>)}</nav><BookingLinks compact/><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span></button></div>
+ <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильная навигация" hidden>{nav.map(([label,href],i)=><a href={href} aria-current={isCurrent(href)?'page':undefined}><span class="small">0{i+1}</span>{label}<span aria-hidden="true">↗</span></a>)}</nav></header>
  <main id="main"><slot/></main>
  <footer class="site-footer"><div class="container footer-columns">
   <div class="footer-identity">
@@ -49,7 +50,7 @@ const current = Astro.url.pathname;
   toggle?.addEventListener('click',()=>{if(!menu)return; const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Закрыть меню':'Открыть меню');menu.hidden=!open;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape' && toggle?.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
   menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-  matchMedia('(min-width: 961px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
+  matchMedia('(min-width: 1281px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}}),{threshold:.08});document.querySelectorAll('[data-reveal]').forEach(el=>{el.classList.add('will-reveal');observer.observe(el);});}
  </script>
 </body></html>
