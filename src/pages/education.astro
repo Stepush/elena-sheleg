@@ -14,7 +14,7 @@ const documentSections = [
     const Content = group.id === 'modules' ? 'details' : 'div';
     return <div class="education-group" id={group.id}>
     <Content class:list={[group.id === 'modules' && 'module-disclosure']}>
-    {group.id === 'modules' && <summary class="module-toggle"><span>Смотреть сертификаты</span><span class="module-count">{group.documents.length}+</span><span class="module-toggle-icon" aria-hidden="true">+</span></summary>}
+    {group.id === 'modules' && <summary class="module-toggle"><span>Другие сертификаты</span><span class="module-count">{group.documents.length}+</span><span class="module-toggle-icon" aria-hidden="true">+</span></summary>}
     <div class="diploma-grid">{group.documents.map(document => <article class="diploma-card">
      <a class="diploma-preview" href={`/images/education/${document.file}`} data-document data-title={document.title} data-details={document.details} aria-label={`Открыть документ: ${document.title}`}>
       <img src={`/images/education/${document.file}`} alt={document.title} width={document.file === 'certificate-29.png' || document.file === 'certificate-30.jpg' ? 800 : 1600} height={document.file === 'certificate-29.png' || document.file === 'certificate-30.jpg' ? 1133 : 1131} loading="lazy" decoding="async"/>
@@ -70,6 +70,7 @@ const documentSections = [
 </Layout>
 
 <style>
+ .module-toggle .module-count{font-size:18px}
  .documents-heading{margin-bottom:60px}.education-group-heading{display:block!important}@media(max-width:600px){.documents-heading{margin-bottom:36px}}
  .education-group-heading h3{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.education-count{font-family:var(--sans);font-size:16px;font-weight:400;letter-spacing:0;color:var(--ruby)}
  .documents-heading h1{font-size:clamp(42px,4.5vw,66px);letter-spacing:-.025em}
