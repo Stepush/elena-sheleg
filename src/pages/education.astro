@@ -5,12 +5,11 @@ import { educationGroups } from '../data/education';
 <Layout title="Образование">
  <section class="education-documents" aria-labelledby="documents-title">
   <div class="container">
-   <div class="documents-heading"><div><span class="eyebrow">ОБРАЗОВАНИЕ В ДОКУМЕНТАХ</span><h1 id="documents-title">Дипломы <em>и сертификаты.</em></h1></div><p>Нажмите на документ,<br/>чтобы рассмотреть его подробнее.</p></div>
-   <nav class="education-nav" aria-label="Направления обучения">{educationGroups.map(group => <a href={`#${group.id}`}>{group.title}<span>{group.documents.length}+</span></a>)}</nav>
+   <div class="documents-heading"><div><h1 id="documents-title">Дипломы <em>и сертификаты.</em></h1></div></div>
    {educationGroups.map(group => {
     const Content = group.id === 'modules' ? 'details' : 'div';
     return <section class="education-group" id={group.id} aria-labelledby={`${group.id}-title`}>
-    <div class="education-group-heading"><span class="eyebrow">{group.label}</span><h3 id={`${group.id}-title`}>{group.title}<span class="education-count">{group.documents.length}+</span></h3></div>
+    <div class="education-group-heading"><h3 id={`${group.id}-title`}>{group.title}<span class="education-count">{group.documents.length}+</span></h3></div>
     <Content class:list={[group.id === 'modules' && 'module-disclosure']}>
     {group.id === 'modules' && <summary class="module-toggle"><span>Смотреть сертификаты</span><span class="module-count">{group.documents.length}+</span><span class="module-toggle-icon" aria-hidden="true">+</span></summary>}
     <div class="diploma-grid">{group.documents.map(document => <article class="diploma-card">
@@ -68,6 +67,7 @@ import { educationGroups } from '../data/education';
 </Layout>
 
 <style>
+ .documents-heading{margin-bottom:60px}.education-group-heading{display:block!important}@media(max-width:600px){.documents-heading{margin-bottom:36px}}
  .education-group-heading h3{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.education-count{font-family:var(--sans);font-size:16px;font-weight:400;letter-spacing:0;color:var(--ruby)}
  .documents-heading h1{font-size:clamp(42px,4.5vw,66px);letter-spacing:-.025em}
  .module-disclosure{border:0;padding:0}.module-toggle{display:inline-flex;align-items:center;gap:20px;max-width:100%;padding:17px 24px;min-height:58px;border:1px solid var(--wine);background:var(--wine);color:var(--white);font-size:14px;line-height:1.5;list-style:none;cursor:pointer}.module-toggle::-webkit-details-marker{display:none}.module-toggle::after{content:none}.module-toggle:hover{background:var(--ruby)}.module-toggle:focus-visible{outline:2px solid #bd647a;outline-offset:6px}.module-count{font-size:12px;color:var(--pink);white-space:nowrap}.module-toggle-icon{font-size:24px;line-height:1}.module-hide{display:none}.module-disclosure[open] .module-hide{display:inline}.module-disclosure[open] .module-show{display:none}.module-disclosure[open] .module-toggle-icon{transform:rotate(45deg)}.module-disclosure[open] .diploma-grid{margin-top:32px}
