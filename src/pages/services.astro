@@ -7,7 +7,7 @@ import PageIntro from '../components/PageIntro.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import {services,faqs} from '../data/site';
 ---
-<Layout title="Услуги и цены"><PageIntro label="Услуги" title="Выберите свой" accent="первый шаг." description="От знакомства со своим рационом до регулярной поддержки. Все встречи проходят онлайн."/>
+<Layout title="Услуги и цены"><PageIntro showLabel={false} label="Услуги" title="Выберите свой" accent="первый шаг." description="От знакомства со своим рационом до регулярной поддержки. Все встречи проходят онлайн."/>
  <section class="section"><div class="container">{services.map(s=><article class="service-detail" id={s.id}><div><span class="eyebrow">{s.number} / {s.category}</span><h2>{s.name}</h2><p class="duration">({s.duration})</p><p class="description">{s.description}</p><span class="price">{s.price}<small>BYN</small></span></div><div><ServiceIncludes items={s.includes}/>{s.result && <div class="service-result"><span>С ЧЕМ ВЫ УЙДЁТЕ</span>{s.result}</div>}{s.note && <p class="small">{s.note}</p>}<div class="service-booking"><BookingLinks/><span class="small">Индивидуальная работа</span></div></div></article>)}</div></section>
  <AdditionalServices/>
  <section class="section faq-section"><div class="container faq-layout"><div><span class="eyebrow">ВОПРОСЫ И ОТВЕТЫ</span><h2>Прежде чем<br/><em>мы начнём.</em></h2></div><div class="faq-list">{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
