@@ -1,15 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { educationGroups } from '../data/education';
+const documentSections = [
+ { id: 'documents', documents: educationGroups.filter(group => group.id !== 'modules').flatMap(group => group.documents) },
+ ...educationGroups.filter(group => group.id === 'modules'),
+];
 ---
 <Layout title="Образование">
  <section class="education-documents" aria-labelledby="documents-title">
   <div class="container">
    <div class="documents-heading"><div><h1 id="documents-title">Дипломы <em>и сертификаты.</em></h1></div></div>
-   {educationGroups.map(group => {
+   {documentSections.map(group => {
     const Content = group.id === 'modules' ? 'details' : 'div';
-    return <section class="education-group" id={group.id} aria-labelledby={`${group.id}-title`}>
-    <div class="education-group-heading"><h3 id={`${group.id}-title`}>{group.title}<span class="education-count">{group.documents.length}+</span></h3></div>
+    return <div class="education-group" id={group.id}>
     <Content class:list={[group.id === 'modules' && 'module-disclosure']}>
     {group.id === 'modules' && <summary class="module-toggle"><span>Смотреть сертификаты</span><span class="module-count">{group.documents.length}+</span><span class="module-toggle-icon" aria-hidden="true">+</span></summary>}
     <div class="diploma-grid">{group.documents.map(document => <article class="diploma-card">
@@ -20,7 +23,7 @@ import { educationGroups } from '../data/education';
      
     </article>)}</div>
     </Content>
-   </section>})}
+   </div>})}
   </div>
  </section>
  <dialog class="document-viewer" aria-labelledby="viewer-title">
