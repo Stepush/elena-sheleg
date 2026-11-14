@@ -96,6 +96,11 @@ export const educationGroups = [
     "title": "Другие сертификаты",
     "documents": [
       {
+        "file": "certificate-18.png",
+        "title": "Nutrition and Preventive personalized health management",
+        "details": "УОМ · Сертификат на английском языке · 27.07.2026"
+      },
+      {
         "file": "module-1.png",
         "title": "Матрица здоровья: принципы комплексного немедикаментозного оздоровления",
         "details": "УОМ · Модуль 1 · 12.05.2025"
@@ -129,11 +134,6 @@ export const educationGroups = [
         "file": "module-7.png",
         "title": "Биологическая и психологическая детоксикация",
         "details": "УОМ · Модуль 7 · 12.05.2025"
-      },
-      {
-        "file": "certificate-18.png",
-        "title": "Nutrition and Preventive personalized health management",
-        "details": "УОМ · Сертификат на английском языке · 27.07.2026"
       },
       {
         "file": "module-14.png",
