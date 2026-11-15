@@ -12,7 +12,7 @@ import '../styles/global.css';
 import '../styles/booking.css';
 import { site, footerDocuments, footerMessengers } from '../data/site';
 const { title='Осознанное питание и хорошее самочувствие', description='Елена Шелег. Индивидуальные онлайн-консультации по питанию, персональные программы и сопровождение. Системный подход с вниманием к вам.', home=false } = Astro.props;
-const nav = [['Главная','/'],['Обо мне','/about/'],['Образование','/education/'],['Услуги','/services/'],['Отзывы','/results/'],['Материалы','/resources/']];
+const nav = [['Главная','/'],['Обо мне','/about/'],['Образование','/education/'],['Услуги','/services/'],['Инфо-продукты','/info-products/'],['Отзывы','/results/'],['Материалы','/resources/']];
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => href === '/' ? current === '/' : current.startsWith(href);
 ---
