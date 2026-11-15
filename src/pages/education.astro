@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { educationGroups } from '../data/education';
+const documentCount = educationGroups.reduce((total, group) => total + group.documents.length, 0);
 const documentSections = [
  { id: 'documents', documents: educationGroups.filter(group => group.id !== 'modules').flatMap(group => group.documents) },
  ...educationGroups.filter(group => group.id === 'modules'),
@@ -9,7 +10,7 @@ const documentSections = [
 <Layout title="Образование">
  <section class="education-documents" aria-labelledby="documents-title">
   <div class="container">
-   <div class="documents-heading"><div><h1 id="documents-title">Дипломы <em>и сертификаты.</em></h1></div></div>
+   <div class="documents-heading with-total"><div><h1 id="documents-title">Дипломы <em>и сертификаты.</em></h1></div><span class="documents-total" aria-label={`${documentCount} дипломов и сертификатов`}>{documentCount}+</span></div>
    {documentSections.map(group => {
     const Content = group.id === 'modules' ? 'details' : 'div';
     return <div class="education-group" id={group.id}>
@@ -70,6 +71,7 @@ const documentSections = [
 </Layout>
 
 <style>
+ .documents-heading.with-total{flex-direction:row;align-items:baseline;gap:16px}.documents-heading.with-total>div{min-width:0}.documents-total{flex-shrink:0;font-family:var(--serif);font-size:clamp(28px,4vw,56px);line-height:1;color:var(--ruby);white-space:nowrap}@media(max-width:600px){.documents-total{font-size:26px}}
  .module-toggle .module-count{font-size:18px}
  .documents-heading{margin-bottom:60px}.education-group-heading{display:block!important}@media(max-width:600px){.documents-heading{margin-bottom:36px}}
  .education-group-heading h3{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}.education-count{font-family:var(--sans);font-size:16px;font-weight:400;letter-spacing:0;color:var(--ruby)}
