@@ -1,31 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageIntro from '../components/PageIntro.astro';
+const articles = [{slug:'food-diary',title:'Дневник питания',desc:'Как собрать наблюдения о своём рационе перед консультацией.',label:'ПОДГОТОВКА К КОНСУЛЬТАЦИИ',visual:'image',word:''},{slug:'first-meeting',title:'Как подготовиться к первой встрече',desc:'Что записать заранее, чтобы обсудить самое важное.',label:'ПЕРВЫЙ ШАГ',visual:'consultation',word:''}];
 ---
-<Layout title="Инфо-продукты" description="Инфо-продукты Елены Шелег о питании и повседневных привычках. Новые материалы скоро появятся в этом разделе.">
- <PageIntro label="Инфо-продукты" title="Знания, которые" accent="всегда под рукой." description="О питании, повседневных привычках и заботе о себе — в удобном формате для самостоятельного изучения."/>
- <section class="section products-section" aria-labelledby="products-heading">
-  <div class="container empty-editorial">
-   <div data-reveal>
-    <span class="eyebrow">СКОРО В ЭТОМ РАЗДЕЛЕ</span>
-    <h2 id="products-heading">Больше знаний.<br/><em>В вашем ритме.</em></h2>
-    <p>Здесь будут появляться инфо-продукты: описание, содержание и условия приобретения каждого материала.</p>
-    <p>А пока можно познакомиться с полезными заметками о питании или выбрать формат индивидуальной работы.</p>
-    <div class="products-links">
-     <a href="/resources/" class="text-link">Инфотека <span aria-hidden="true">↗</span></a>
-     <a href="/services/" class="text-link">Индивидуальная работа <span aria-hidden="true">↗</span></a>
-    </div>
-   </div>
-   <div class="editorial-art" data-reveal>
-    <img src="/images/pomegranate.webp" width="1536" height="1024" alt="Гранат на глубоком бордовом фоне" loading="lazy"/>
-    <span class="art-label">МАЛЕНЬКИЕ ШАГИ К НОВЫМ ПРИВЫЧКАМ</span>
-   </div>
-  </div>
- </section>
+<Layout title="Инфо-продукты" description="Материалы Елены Шелег о подготовке к консультации и организации питания в повседневной жизни.">
+ <section class="section"><div class="container resource-grid">{articles.map(a=><article class="resource-card" data-reveal><a href={`/info-products/${a.slug}/`} class:list={['resource-visual',`visual-${a.visual}`]} aria-label={a.title}>{a.visual==='image'?<img src="/images/food-diary.png" alt="Открытый дневник питания с записями приёмов пищи" width="1536" height="1024" loading="lazy"/>:a.visual==='consultation'?<img src="/images/first-meeting.png" alt="Клиент и консультант по питанию на приёме" width="1536" height="1024" loading="lazy"/>:<span class="visual-word">{a.word}</span>}{['food-diary','first-meeting'].includes(a.slug) && <span class="free-badge">Бесплатно</span>}</a><span class="eyebrow">{a.label}</span><h2><a href={`/info-products/${a.slug}/`}>{a.title}</a></h2><p>{a.desc}</p><a href={`/info-products/${a.slug}/`} class="text-link" aria-label={`Читать: ${a.title}`}>Читать материал <span aria-hidden="true">↗</span></a></article>)}</div></section>
 </Layout>
+
 <style>
- .products-section{padding-top:70px}
- .products-links{display:flex;flex-wrap:wrap;gap:18px 32px;margin-top:28px}
- .products-links .text-link{gap:20px}
- @media(max-width:600px){.products-section{padding-top:35px}}
+ .resource-visual img{object-position:center}
+ .free-badge{position:absolute;top:18px;left:18px;padding:8px 14px;background:var(--white);color:var(--wine);font-size:12px;font-weight:500;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;z-index:1}
 </style>

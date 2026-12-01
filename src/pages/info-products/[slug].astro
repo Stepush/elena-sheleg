@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+export function getStaticPaths(){return [
+ {params:{slug:'food-diary'},props:{title:'Дневник питания',label:'ПОДГОТОВКА К КОНСУЛЬТАЦИИ',intro:'Эти дневники — файлы для саморефлексии перед консультацией. Они помогут лучше понять, как устроено ваше обычное питание в течение дня: когда и как вы едите, что влияет на выбор еды и как вы себя чувствуете.',sections:[{title:'Наблюдайте за привычным днём',text:'Заполняйте дневник в своём обычном ритме. Отмечайте приёмы пищи, напитки и то, что кажется вам важным. Специально менять рацион ради записей не нужно: ценность дневника — в том, чтобы увидеть повседневные привычки.'},{title:'Прислушивайтесь к себе',text:'Обращайте внимание на голод и насыщение, настроение и обстановку во время еды. Записывайте наблюдения без оценок и требований к себе. Это возможность лучше узнать себя и заметить, как питание связано с вашим днём.'},{title:'Возьмите наблюдения на консультацию',text:'Сохраните заполненный дневник и отметьте вопросы, которые появились в процессе. На консультации мы сможем опереться на ваши записи, чтобы лучше понять ваш привычный ритм питания и обсудить, что вам хотелось бы изменить.'}]}},
+ {params:{slug:'first-meeting'},props:{title:'Как подготовиться к первой встрече',label:'ПЕРВЫЙ ШАГ',intro:'Первая консультация — это возможность внимательно обсудить ваш запрос. Несколько записей заранее помогут сохранить фокус.',sections:[{title:'Сформулируйте свой запрос',text:'Что вы хотели бы изменить? Что сейчас вызывает больше всего вопросов? Достаточно нескольких предложений своими словами.'},{title:'Вспомните предыдущий опыт',text:'Какие способы организации питания вы уже пробовали? Что было удобно, а что оказалось трудно поддерживать? Эти наблюдения помогут лучше понять вашу ситуацию.'},{title:'Подготовьте пространство',text:'Выберите спокойное место для онлайн-встречи, проверьте связь и держите под рукой свои вопросы. Анкету и дневник питания мы согласуем заранее.'}]}},
+ {params:{slug:'family-meals'},props:{title:'Семейное меню в вашем ритме',label:'ПОВСЕДНЕВНАЯ ЖИЗНЬ',intro:'Организация семейного питания начинается с понимания того, как живёт ваша семья: кто бывает дома, когда есть время готовить и какие блюда всем знакомы.',sections:[{title:'Посмотрите на расписание',text:'Отметьте, в какие дни вы едите вместе, когда нужны блюда с собой и когда удобнее готовить. План на несколько ближайших дней может быть практичнее подробного меню на месяц.'},{title:'Соберите знакомые блюда',text:'Составьте список блюд, которые вашей семье уже нравятся. Начинать с привычного часто удобнее: станет ясно, что можно повторять и какие продукты покупать.'},{title:'Обсудите бытовые задачи',text:'Кто закупает продукты, кто готовит и что можно подготовить заранее? Если организация семейного питания — ваш основной запрос, его можно подробно разобрать на консультации.'}]}}
+];}
+const {title:articleTitle,label,intro,sections}=Astro.props;
+const isFoodDiary=Astro.params.slug==='food-diary';
+const title=isFoodDiary?'Дневник питания':articleTitle;
+---
+<Layout title={title} description={intro}>
+ <section class:list={['page-intro',{'diary-intro':isFoodDiary}]}><div class="container"><div class="article-header">
+  {!isFoodDiary && <span class="eyebrow">{label}</span>}
+  <h1>{title}</h1>
+  {!isFoodDiary && <p>Елена Шелег</p>}
+ </div></div></section>
+ <article class="article-body"><div class="prose">
+  <p class:list={['lead',{'diary-description':isFoodDiary}]}>{intro}</p>
+  {isFoodDiary && <p class="diary-format-note"><strong>Дневник не обязательно вести в печатном формате. Выберите любой удобный способ: заметки в телефоне, любимое приложение или просто тетрадь.</strong></p>}
+  {isFoodDiary && <section class="diary-downloads" aria-labelledby="diary-downloads-title">
+   <h2 id="diary-downloads-title">Если удобнее писать от руки</h2>
+   <p>Ниже — готовые дневники питания, которые можно скачать, распечатать и заполнить перед консультацией. Выберите подходящий вариант и ведите записи в удобном для вас ритме.</p>
+   <div class="diary-download-links">
+    <div class="diary-download-card">
+     <a class="diary-cover" href="/files/food-diary-women.pdf" download="Дневник питания — Ж.pdf" aria-label="Скачать дневник питания — Ж, PDF"><img src="/files/food-diary-women-cover.png" alt="Первая страница дневника питания — Ж" loading="lazy" /></a>
+     <a class="button diary-download-button" href="/files/food-diary-women.pdf" download="Дневник питания — Ж.pdf" aria-label="Скачать женский дневник питания, PDF"><span aria-hidden="true">♀</span> Скачать</a>
+    </div>
+    <div class="diary-download-card">
+     <a class="diary-cover" href="/files/food-diary-men.pdf" download="Дневник питания — М.pdf" aria-label="Скачать дневник питания — М, PDF"><img src="/files/food-diary-men-cover.png" alt="Первая страница дневника питания — М" loading="lazy" /></a>
+     <a class="button diary-download-button" href="/files/food-diary-men.pdf" download="Дневник питания — М.pdf" aria-label="Скачать мужской дневник питания, PDF"><span aria-hidden="true">♂</span> Скачать</a>
+    </div>
+   </div>
+  </section>}
+  {sections.map((s:{title:string,text:string})=><section><h2>{s.title}</h2><p>{isFoodDiary?s.text.replace('без оценок и требований к себе','без требований к себе'):s.text}</p></section>)}
+ </div></article>
+ {!isFoodDiary && <ContactBlock/>}
+</Layout>
+
+<style>
+ .prose .diary-format-note{margin-top:28px;padding:22px 26px;border-left:3px solid var(--ruby);background:#48151e08;color:var(--wine);font-weight:500;line-height:1.7}
+ .diary-format-note strong{font-weight:700}
+ .diary-intro .article-header h1{font-size:clamp(44px,5vw,64px);letter-spacing:-.04em}
+ .prose .lead.diary-description{font-family:var(--sans);font-size:18px;line-height:1.7}
+ .diary-download-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+ .diary-download-card{position:relative;min-width:0}
+ .diary-cover{display:flex;align-items:center;justify-content:center;aspect-ratio:210/297;padding:12px;background:#fff;border:1px solid var(--line);transition:border-color .25s}
+ .diary-cover:hover{border-color:var(--wine)}
+ .diary-cover img{width:100%;height:100%;object-fit:contain}
+ .diary-download-card .diary-download-button{position:absolute;right:24px;bottom:36px;width:auto;min-height:48px;padding:12px 20px;gap:10px;justify-content:center;background:var(--white);color:var(--wine);border-color:var(--line);box-shadow:0 4px 18px #0002}
+ .diary-download-card .diary-download-button:hover{background:var(--wine);color:var(--white)}
+ .diary-download-button span{font-family:Arial,sans-serif;font-size:24px}
+ @media(max-width:600px){.diary-download-links{grid-template-columns:1fr;gap:32px}.prose .lead.diary-description{font-size:16px}}
+</style>

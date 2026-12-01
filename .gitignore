@@ -4,3 +4,7 @@ dist/
 .sites-runtime/
 *.zip
 *.log
+.DS_Store
+*.tar.gz
+.pnpm-store/
+.sites-checkout/

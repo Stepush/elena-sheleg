@@ -114,3 +114,5 @@
 .additional-service p{margin-top:12px;color:#e1cbd1;font-size:14px}
 .additional-service .price{color:var(--white);flex-shrink:0}
 @media(max-width:600px){.additional-services h2{margin-bottom:30px}.additional-service{gap:20px;padding:25px 0}.additional-service h3{font-size:27px}.additional-service .price{font-size:30px}.additional-service p{font-size:13px}}
+.footer-age{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:24px;font-size:.875rem;line-height:1.6;color:var(--white)}
+.footer-age strong{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 9px;border:1px solid currentColor;border-radius:20px;font-size:1rem;font-weight:500}

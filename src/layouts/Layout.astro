@@ -12,7 +12,7 @@ import '../styles/global.css';
 import '../styles/booking.css';
 import { site, footerDocuments, footerMessengers } from '../data/site';
 const { title='Осознанное питание и хорошее самочувствие', description='Елена Шелег. Индивидуальные онлайн-консультации по питанию, персональные программы и сопровождение. Системный подход с вниманием к вам.', home=false } = Astro.props;
-const nav = [['Главная','/'],['Обо мне','/about/'],['Образование','/education/'],['Услуги','/services/'],['Инфо-продукты','/info-products/'],['Отзывы','/results/'],['Инфотека','/resources/']];
+const nav = [['Главная','/'],['Обо мне','/about/'],['Образование','/education/'],['Услуги','/services/'],['Инфо-продукты','/info-products/']];
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => href === '/' ? current === '/' : current.startsWith(href);
 ---
@@ -23,7 +23,7 @@ const isCurrent = (href: string) => href === '/' ? current === '/' : current.sta
  <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильная навигация" hidden>{nav.map(([label,href],i)=><a href={href} aria-current={isCurrent(href)?'page':undefined}><span class="small">0{i+1}</span>{label}<span aria-hidden="true">↗</span></a>)}</nav></header>
  <main id="main"><slot/></main>
  <footer class="site-footer"><div class="container footer-columns">
-  <div class="footer-identity">
+  <div class="footer-identity"><p class="footer-age"><strong>18+</strong><span>Услуги для клиентов от 18 лет</span></p>
    <section class="footer-legal" aria-label="Юридические реквизиты">
     <p>Индивидуальный предприниматель<br/>Шелег Елена Владимировна</p>
     <p>Юридический адрес:<br/>222831, Минская область, Пуховичский район, д. Заречье</p>
