@@ -1,0 +1,50 @@
+/* Reserve the expanded height permanently. Compacting the fixed header cannot move main. */
+:root{
+ --header-height:112px;
+ --header-compact-height:80px;
+}
+html{scroll-padding-top:calc(var(--header-height) + 24px)}
+.header-space{height:calc(var(--header-height) + 1px)}
+.header-space-home{height:0}
+.site-header{
+ --header-visible-height:var(--header-height);
+ position:fixed;
+ inset:0 0 auto;
+ width:auto;
+ height:calc(var(--header-visible-height) + 1px);
+ background:var(--wine);
+ transition:height .18s ease,background-color .18s ease,box-shadow .18s ease;
+}
+.site-header.header-home{background:transparent}
+.site-header.is-compact{
+ --header-visible-height:var(--header-compact-height);
+ background:var(--wine);
+ box-shadow:0 4px 18px #300e161f;
+}
+.header-inner{
+ display:flex;
+ flex-wrap:nowrap;
+ height:var(--header-height);
+ min-height:0;
+ padding-block:0;
+ /* Move the row with a transform so even the header's text does not trigger Layout Shift. */
+ transform:translateY(calc((var(--header-visible-height) - var(--header-height)) / 2));
+ transition:transform .18s ease;
+}
+.desktop-nav a{white-space:nowrap}
+.mobile-menu{
+ position:absolute;
+ inset:100% 0 auto;
+ max-height:calc(100dvh - var(--header-visible-height) - 1px);
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+@media(max-width:1280px){
+ .header-inner>.booking-socials{display:none}
+ .header-inner>.menu-toggle{margin-left:auto}
+}
+@media(max-width:960px){:root{--header-height:94px}}
+@media(max-width:600px){
+ :root{--header-height:72px;--header-compact-height:72px}
+ .hero-intro{padding-top:120px}
+}

@@ -1,6 +1,22 @@
 {
-  "name": "elena-sheleg", "version": "1.0.0", "private": true, "type": "module", "packageManager": "pnpm@11.25.0",
-  "engines": { "node": ">=22.12.0" },
-  "scripts": { "dev": "astro dev --host 127.0.0.1", "build": "astro build", "preview": "astro preview --host 127.0.0.1" },
-  "dependencies": { "astro": "^6.0.0", "@fontsource/manrope": "^5.2.0", "@fontsource/cormorant-garamond": "^5.2.0" }
+  "name": "elena-sheleg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build && node --test tests/layout-stability.test.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "check:layout": "node --test tests/layout-stability.test.mjs",
+    "preview:layout": "node scripts/preview-layout.mjs"
+  },
+  "dependencies": {
+    "astro": "^6.0.0",
+    "@fontsource/manrope": "^5.2.0",
+    "@fontsource/cormorant-garamond": "^5.2.0"
+  }
 }

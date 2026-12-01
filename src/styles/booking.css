@@ -1,11 +1,15 @@
-.booking-socials{display:flex;flex-direction:column;align-items:flex-start;gap:14px;color:inherit;flex-shrink:0}
- .booking-socials .booking-title{font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.01em;color:inherit;margin:0}
- .booking-social-list{display:flex;gap:12px}
- .booking-socials .booking-social-link{display:flex;align-items:center;justify-content:center;width:48px;height:48px;min-width:48px;border:1px solid currentColor;border-radius:50%;padding:0;color:inherit;background:transparent;transition:background .2s,transform .2s}
- .booking-social-link:hover{background:#b9849726;transform:translateY(-2px)}
- .booking-socials-header{gap:0}
- .booking-socials-header .booking-social-list{gap:10px}
- .booking-socials-header .booking-social-link{width:44px;height:44px;min-width:44px;border-color:#ffffff70}
- .booking-socials-header svg{width:24px;height:24px}
- @media(max-width:480px){.booking-socials-header .booking-social-link{width:42px;height:42px;min-width:42px}}
- @media(prefers-reduced-motion:reduce){.booking-social-link{transition:none}.booking-social-link:hover{transform:none}}
+.booking-socials{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:100%;min-width:0;color:var(--wine);flex-shrink:0}
+.booking-socials .booking-title{font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.01em;color:inherit;margin:0}
+.booking-social-list{display:flex;flex-wrap:wrap;gap:4px 12px;max-width:100%}
+.booking-socials .booking-social-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;text-decoration:none;transition:opacity .2s}
+.booking-social-link svg{display:block;flex-shrink:0}
+.booking-social-link[data-social=telegram] svg{width:28px;height:28px}
+.booking-social-link[href]:hover{opacity:.7}
+.booking-socials-header{gap:0}
+.booking-socials-header .booking-social-list{gap:0 10px}
+.booking-social-link[aria-disabled=true]{opacity:.5;cursor:default}
+.site-header .booking-socials,
+.hero .booking-socials,
+.contact-band .booking-socials,
+.site-footer .booking-socials{color:var(--white)}
+@media(prefers-reduced-motion:reduce){.booking-social-link{transition:none}}

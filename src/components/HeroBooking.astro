@@ -1,0 +1,23 @@
+---
+import { bookingLinks } from '../data/site';
+import { socialIconPaths } from '../data/social-icons';
+---
+<div id="booking" class="hero-booking" role="group" aria-labelledby="hero-booking-title">
+ <h2 id="hero-booking-title">Записаться на консультацию:</h2>
+ <div class="hero-booking-links">
+  {bookingLinks.map(({name, href}) => <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`Записаться через ${name}`}>
+   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d={socialIconPaths[name.toLowerCase()]}/></svg>
+   {name}
+  </a>)}
+ </div>
+</div>
+<style>
+ .hero-booking{max-width:660px}
+ .hero-booking h2{margin-bottom:14px;font-family:var(--sans);font-size:18px;font-weight:500;line-height:1.5;letter-spacing:0}
+ .hero-booking-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .hero-booking-links a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 12px;border-radius:2px;background:var(--white);color:var(--wine);font-size:14px;font-weight:500;line-height:1.5;transition:background .2s,transform .2s}
+ .hero-booking-links a:hover{background:#fff;transform:translateY(-2px)}
+ .hero-booking-links svg{flex-shrink:0}
+ @media(max-width:700px){.hero-booking{max-width:420px}.hero-booking-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @media(prefers-reduced-motion:reduce){.hero-booking-links a{transition:none}.hero-booking-links a:hover{transform:none}}
+</style>

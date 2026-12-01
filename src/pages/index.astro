@@ -1,5 +1,5 @@
 ---
-import BookingLinks from '../components/BookingLinks.astro';
+import HeroBooking from '../components/HeroBooking.astro';
 import ServiceIncludes from '../components/ServiceIncludes.astro';
 import Layout from '../layouts/Layout.astro';
 import AdditionalServices from '../components/AdditionalServices.astro';
@@ -12,16 +12,16 @@ import {services,directions} from '../data/site';
   <img class="hero-image" src="/images/pomegranate.webp" alt="Спелый гранат в направленном свете на винном фоне" width="1536" height="1024" fetchpriority="high"/>
   <div class="container"><div class="hero-content">
    <h1 id="hero-title">Ваш проводник<br/> к осознанному питанию<br/> <em>и хорошему самочувствию</em></h1>
-   <dl class="hero-facts" aria-label="Опыт и обучение">
-    <div><dt>3+ <span>года</span></dt><dd>практического опыта</dd></div>
-    <div><dt>100+</dt><dd>довольных клиентов</dd></div>
-    <div><dt>3000+ <span>часов</span></dt><dd>профессионального обучения</dd></div>
-   </dl>
    <div class="hero-approach">
-    <h2>Системный и персонализированный подход.</h2>
+    <p>Системный и персонализированный подход.</p>
     <p>Индивидуальные консультации и сопровождение.</p>
    </div>
-   <BookingLinks id="booking"/>
+   <HeroBooking/>
+   <dl class="hero-facts" aria-label="Опыт и обучение">
+    <div><dt>3+</dt><dd>года практического опыта</dd></div>
+    <div><dt>100+</dt><dd>довольных клиентов</dd></div>
+    <div><dt>3000+</dt><dd>часов профессионального обучения</dd></div>
+   </dl>
   </div></div>
  </section>
  <section class="section" id="directions"><div class="container"><div class="section-top" data-reveal><span class="eyebrow">С ЧЕМ Я ПОМОГАЮ</span><h2>За каждым запросом —<br/><em>целая история.</em></h2></div><div class="directions-grid">{directions.map(d=><article class="direction" data-reveal><div class="direction-head"><Icon name={d.icon} size={40}/></div><h3>{d.name}</h3><p>{d.text}</p></article>)}</div></div></section>
