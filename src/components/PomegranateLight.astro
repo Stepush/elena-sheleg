@@ -1,0 +1,14 @@
+<canvas class="pomegranate-light" aria-hidden="true" data-pomegranate-light></canvas>
+
+<script>
+ import { mountPomegranateLight } from '../scripts/pomegranate-light';
+ const canvas = document.querySelector<HTMLCanvasElement>('[data-pomegranate-light]');
+ const hero = canvas?.closest<HTMLElement>('.hero-intro');
+ const image = hero?.querySelector<HTMLImageElement>('.hero-image');
+ if (canvas && hero && image) mountPomegranateLight(canvas, hero, image);
+</script>
+
+<style>
+ .pomegranate-light{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+ @media(max-width:600px),(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.pomegranate-light{display:none}}
+</style>

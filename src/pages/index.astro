@@ -1,5 +1,6 @@
 ---
 import HeroBooking from '../components/HeroBooking.astro';
+import PomegranateLight from '../components/PomegranateLight.astro';
 import ServiceIncludes from '../components/ServiceIncludes.astro';
 import Layout from '../layouts/Layout.astro';
 import AdditionalServices from '../components/AdditionalServices.astro';
@@ -10,6 +11,7 @@ import {services,directions} from '../data/site';
 <Layout home>
  <section class="hero hero-intro" aria-labelledby="hero-title">
   <img class="hero-image" src="/images/pomegranate.webp" alt="Спелый гранат в направленном свете на винном фоне" width="1536" height="1024" fetchpriority="high"/>
+  <PomegranateLight/>
   <div class="container"><div class="hero-content">
    <h1 id="hero-title">Ваш проводник<br/> к осознанному питанию<br/> <em>и хорошему самочувствию</em></h1>
    <div class="hero-approach">
