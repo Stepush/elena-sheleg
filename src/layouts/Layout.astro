@@ -1,7 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import BookingLinks from '../components/BookingLinks.astro';
-import '../styles/fonts.css';
+import fontStyles from '../styles/fonts.css?inline';
 import manropeRegularCyrillic from '@fontsource/manrope/files/manrope-cyrillic-400-normal.woff2?url';
 import manropeRegularLatin from '@fontsource/manrope/files/manrope-latin-400-normal.woff2?url';
 import manropeMediumCyrillic from '@fontsource/manrope/files/manrope-cyrillic-500-normal.woff2?url';
@@ -21,7 +21,7 @@ const nav = [['Обо мне','/about/'],['Образование','/education/'
 const current = Astro.url.pathname;
 const isCurrent = (href: string) => href === '/' ? current === '/' : current.startsWith(href);
 ---
-<!doctype html><html lang="ru" transition:animate="none"><head><meta charset="UTF-8"/>{preloadFonts.map(href => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous"/>)}<ClientRouter fallback="swap"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#48151e"/><meta name="description" content={description}/><title>{title} — Елена Шелег</title><link rel="canonical" href={new URL(current,Astro.site)}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><meta property="og:title" content={`${title} — Елена Шелег`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:locale" content="ru_RU"/><meta property="og:image" content={new URL('/images/pomegranate.png',Astro.site)}/>{home && <link rel="preload" as="image" href="/images/pomegranate.webp"/>}</head>
+<!doctype html><html lang="ru" transition:animate="none"><head><meta charset="UTF-8"/><style is:inline set:html={fontStyles} transition:persist="site-fonts"/>{preloadFonts.map(href => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin="anonymous"/>)}<ClientRouter fallback="swap"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#48151e"/><meta name="description" content={description}/><title>{title} — Елена Шелег</title><link rel="canonical" href={new URL(current,Astro.site)}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><meta property="og:title" content={`${title} — Елена Шелег`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><meta property="og:locale" content="ru_RU"/><meta property="og:image" content={new URL('/images/pomegranate.png',Astro.site)}/>{home && <link rel="preload" as="image" href="/images/pomegranate.webp"/>}</head>
 <body class:list={[home && 'home-page']}>
  <a href="#main" class="skip-link">Перейти к содержанию</a>
  <div class:list={['header-space', home && 'header-space-home']}><header class:list={['site-header',home && 'header-home']}><div class="container header-inner"><a class="brand" href="/" aria-label="Елена Шелег — главная"><span class="brand-name">ЕЛЕНА ШЕЛЕГ</span></a><nav aria-label="Основная навигация" class="desktop-nav">{nav.map(([label,href])=><a href={href} aria-current={isCurrent(href)?'page':undefined}>{label}</a>)}</nav><BookingLinks compact/><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span></button></div>

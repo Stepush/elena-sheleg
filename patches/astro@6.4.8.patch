@@ -1,0 +1,12 @@
+diff --git a/dist/vite-plugin-astro/hmr.js b/dist/vite-plugin-astro/hmr.js
+index 5d853c9fdde09f55b199950407d94d6485095fa6..e1fcaaef83016cbc8cfcf8339afddf013dfd2f57 100644
+--- a/dist/vite-plugin-astro/hmr.js
++++ b/dist/vite-plugin-astro/hmr.js
+@@ -25,6 +25,7 @@ async function handleHotUpdate(ctx, { logger, compile, astroFileToCompileMetadat
+       return query.astro && query.type === "style" && !query.inline;
+     });
+   }
++  astroFileToCompileMetadata.delete(ctx.file);
+ }
+ const scriptRE = /<script(?:\s.*?)?>.*?<\/script>/gs;
+ const styleRE = /<style(?:\s.*?)?>.*?<\/style>/gs;

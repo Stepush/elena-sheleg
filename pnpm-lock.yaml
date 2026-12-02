@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  astro@6.4.8: 0972244bb81a46683dfc750774e99ce236ed6f111a883a8253593c3fd6cbafcf
+
 importers:
 
   .:
@@ -16,7 +19,7 @@ importers:
         version: 5.3.0
       astro:
         specifier: ^6.0.0
-        version: 6.4.8(rollup@4.68.2)
+        version: 6.4.8(patch_hash=0972244bb81a46683dfc750774e99ce236ed6f111a883a8253593c3fd6cbafcf)(rollup@4.68.2)
 
 packages:
 
@@ -1869,7 +1872,7 @@ snapshots:
 
   array-iterate@2.0.1: {}
 
-  astro@6.4.8(rollup@4.68.2):
+  astro@6.4.8(patch_hash=0972244bb81a46683dfc750774e99ce236ed6f111a883a8253593c3fd6cbafcf)(rollup@4.68.2):
     dependencies:
       '@astrojs/compiler': 4.0.0
       '@astrojs/internal-helpers': 0.10.0

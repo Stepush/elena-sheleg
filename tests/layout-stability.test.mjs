@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { headerStyleViolations } from './layout-rules.mjs';
 
 const output = resolve(import.meta.dirname, '../dist');
 function* htmlFiles(directory) {
@@ -23,13 +24,17 @@ let checkedPages = 0;
 // Check the built pages: source-only checks miss dropped preloads and CSS bundling changes.
 for (const path of htmlFiles(output)) {
  const html = readFileSync(path, 'utf8');
- if (!html.includes('class="site-header')) continue;
+ if (/<meta[^>]+http-equiv="refresh"/i.test(html)) continue;
  checkedPages++;
- test(`${path.slice(output.length)}: fonts cannot cause a late layout shift`, () => {
+ test(`${path.slice(output.length)}: stable fonts and fixed header`, () => {
+  assert.match(html, /class="site-header(?:\s|")/, 'Every non-redirect page must include its header');
+  assert.match(html, /class="header-space(?:\s|")/, 'The header must reserve page space from the initial HTML');
   const links = [...html.matchAll(/<link\b[^>]*>/g)].map(match => match[0]);
   const href = link => link.match(/href="([^"]+)"/)?.[1];
   const preloads = new Set(links.filter(link => /rel="preload"/.test(link) && /as="font"/.test(link)).map(href));
-  const css = links.filter(link => /rel="stylesheet"/.test(link)).map(link => readFileSync(assetPath(href(link)), 'utf8')).join('\n');
+  const fontStyle = html.match(/<style\b[^>]*data-astro-transition-persist="site-fonts"[^>]*>([\s\S]*?)<\/style>/)?.[1];
+  assert.ok(fontStyle?.includes('@font-face'), 'Keep font faces in a persistent head style across navigation');
+  const css = fontStyle + '\n' + links.filter(link => /rel="stylesheet"/.test(link)).map(link => readFileSync(assetPath(href(link)), 'utf8')).join('\n');
   const faces = [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map(match => match[1]);
   assert.ok(faces.length > 0, 'Font declarations must be present in the built CSS');
   for (const face of faces) {
@@ -46,6 +51,7 @@ for (const path of htmlFiles(output)) {
     assert.equal(variants.filter(face => covers(property(face, 'unicode-range'), letter.codePointAt(0))).length, 1, `${family} ${weight} ${style}: ${letter} must resolve to exactly one font subset`);
    }
   }
+  assert.deepEqual(headerStyleViolations(css), [], 'Header CSS must stay fixed regardless of stylesheet order');
   assert.ok(!html.includes('/layout-diagnostics.js'), 'Do not ship temporary layout diagnostics');
  });
 }

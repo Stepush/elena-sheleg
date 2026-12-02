@@ -1,3 +1,5 @@
 allowBuilds:
   esbuild: true
   sharp: true
+patchedDependencies:
+  astro@6.4.8: patches/astro@6.4.8.patch
