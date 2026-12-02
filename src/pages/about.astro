@@ -9,7 +9,7 @@ import Layout from '../layouts/Layout.astro';
    <div class="about-intro-grid">
     <div class="about-intro-copy">
      <span class="eyebrow">Давайте познакомимся</span>
-     <h1 id="about-title">Я Елена Шелег,<br/><em>нутрициолог</em></h1>
+     <h1 id="about-title">Я Елена Шелег,<br/><em>нутрициолог.</em></h1>
      <p>Помогаю разобраться в питании и найти решения, которые вписываются в вашу жизнь — без жёстких диет и сложных правил.</p>
     </div>
     <figure class="about-portrait">
@@ -25,6 +25,9 @@ import Layout from '../layouts/Layout.astro';
 
 <style>
  @media(min-width:961px){.philosophy-grid>.eyebrow{padding-top:14px}.professional-grid>.eyebrow{padding-top:17.5px}}
+ .professional-grid .pull-quote{border-block:0;padding-bottom:0;margin-bottom:24px;font-size:52px}
+ .professional-grid .pull-quote em{color:var(--ruby)}
+ @media(max-width:600px){.professional-grid .pull-quote{font-size:43px}}
  .about-facts dt{color:var(--wine)}
  .about-facts dd{color:var(--muted)}
  .family-section .manifesto-grid{grid-template-columns:1.15fr 1fr;gap:clamp(40px,5vw,80px)}

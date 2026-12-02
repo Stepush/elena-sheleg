@@ -7,14 +7,50 @@ import ClientReviews from '../components/ClientReviews.astro';
 import PageIntro from '../components/PageIntro.astro';
 import {services,faqs} from '../data/site';
 ---
-<Layout title="Услуги и цены"><PageIntro showLabel={false} label="Услуги" title="Выберите свой" accent="первый шаг." description="От знакомства со своим рационом до регулярной поддержки. Все встречи проходят онлайн. Услуги для клиентов от 18 лет."/>
- <section class="section"><div class="container">{services.map(s=><article class="service-detail" id={s.id}><div><span class="eyebrow">{s.number} / {s.category}</span><h2>{s.name}</h2>{s.id === 'program' && <span class="popular-product-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.3-.9L12 3Z"/></svg>Популярный продукт</span>}<p class="duration">({s.duration})</p><p class="description">{s.description}</p><span class="price">{s.price}<small>BYN</small></span></div><div><ServiceIncludes items={s.includes}/>{s.result && <div class="service-result"><span>С ЧЕМ ВЫ УЙДЁТЕ</span>{s.result}</div>}{s.note && <p class="small">{s.note}</p>}<div class="service-booking"><BookingLinks/><span class="small">Индивидуальная работа</span></div></div></article>)}</div></section>
+<Layout title="Услуги и цены"><PageIntro compact wave showLabel={false} label="Услуги" title="Выберите свой" accent="первый шаг." description="От знакомства со своим рационом до регулярной поддержки. Все встречи проходят онлайн. Услуги для клиентов от 18 лет."/>
+ <section class="section work-formats detailed-formats" aria-label="Форматы индивидуальной работы">
+  <div class="container"><div class="services-list">
+   {services.map(s => <article class="service-preview" id={s.id} aria-labelledby={`${s.id}-title`}>
+    <span class="number">{s.number}</span>
+    <div class="service-intro">
+     <div class="service-title"><h2 id={`${s.id}-title`}>{s.name}</h2></div>
+     <div class="service-copy">
+      <p class="service-duration">({s.duration})</p>
+      {s.id === 'program' && <div class="service-badge-container"><span class="service-badge">Популярный выбор</span></div>}
+      <p class="service-description">{s.description}</p>
+     </div>
+    </div>
+    <div class="service-summary">
+     <span class="service-includes-label">Включает:</span>
+     <ServiceIncludes items={s.includes}/>
+     {s.result && <p class="service-summary-result"><strong>С чем вы уйдёте:</strong> {s.result}</p>}
+    </div>
+    <span class="price">{s.price}<small>BYN</small></span>
+    <div class="detail-booking">{s.note && <p>{s.note}</p>}<BookingLinks/></div>
+   </article>)}
+  </div></div>
+ </section>
  <AdditionalServices/>
  <section class="section faq-section"><div class="container faq-layout"><div><span class="eyebrow">ВОПРОСЫ И ОТВЕТЫ</span><h2>Прежде чем<br/><em>мы начнём.</em></h2></div><div class="faq-list">{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
  <ClientReviews/>
 </Layout>
 
 <style>
- .popular-product-badge{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:7px 13px;border:1px solid var(--pink);border-radius:24px;background:var(--pink);color:var(--wine);font-size:.875rem;font-weight:600;line-height:1.5;margin-bottom:8px}
- .popular-product-badge svg{flex-shrink:0}
+ .detailed-formats{padding-top:0;background:#fff;color:var(--ink);--line:rgba(72,21,30,.2);--muted:#72686e}
+ .detailed-formats .price,.detailed-formats .service-includes-label,.detailed-formats .service-summary-result{color:var(--wine)}
+ .detailed-formats .service-intro .service-duration{color:var(--ruby)}
+ .detailed-formats .service-badge{border-radius:0}
+ .detailed-formats .service-preview::before{content:none}
+ .detailed-formats .service-summary-result{background:var(--white);padding:20px;line-height:1.8;margin-top:32px}
+ .service-summary-result strong{display:block;margin-bottom:8px}
+ .detailed-formats .service-summary :global(.service-gift){color:var(--wine)}
+ .detailed-formats :global(.gift-icon){color:#a47e45}
+ .detailed-formats :global(.service-plus){color:#a47e45;border-color:#a47e4560}
+ .service-preview{scroll-margin-top:100px}
+ .service-title h2{font-size:var(--service-heading-size);line-height:1.02;letter-spacing:0}
+ .detail-booking{grid-column:2 / -1;margin-top:24px}
+ .detail-booking p{margin-bottom:16px;font-size:14px;color:var(--muted)}
+ .detail-booking :global(.booking-socials){color:var(--wine)}
+ @media(min-width:961px){.detail-booking{grid-column:3;grid-row:4}}
+ @media(max-width:600px){.detail-booking{margin-top:0}}
 </style>
