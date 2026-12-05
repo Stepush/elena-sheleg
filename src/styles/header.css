@@ -70,6 +70,7 @@ html {
  scroll-padding-top: calc(var(--header-height) + 24px);
 }
 .header-space {
+ flex-shrink: 0;
  height: calc(var(--header-height) + 1px);
 }
 .header-space-home {

@@ -3,14 +3,14 @@ import Heading from './ui/Heading.astro';
 interface Props {
  title: string; accent?: string; description?: string; note?: string;
  label?: string; showLabel?: boolean; variant?: 'light' | 'wine';
- titleId?: string; breakTitle?: boolean;
+ titleId?: string; breakTitle?: boolean; accentSeparator?: string;
 }
-const {title,accent,description,note,label,showLabel=Boolean(label),variant='wine',titleId='page-title',breakTitle=false}=Astro.props;
+const {title,accent,description,note,label,showLabel=Boolean(label),variant='wine',titleId='page-title',breakTitle=false,accentSeparator=' '}=Astro.props;
 ---
 <section class:list={['page-intro',`page-intro--${variant}`,`theme-${variant}`]} aria-labelledby={titleId}>
  <div class="container">
   {showLabel && label && <span class="eyebrow">ЕЛЕНА ШЕЛЕГ / {label}</span>}
-  <Heading as="h1" id={titleId}>{title}{accent && <>{breakTitle ? <br/> : ' '}<em>{accent}</em></>}</Heading>
+  <Heading as="h1" id={titleId}>{title}{accent && <>{breakTitle ? <br/> : accentSeparator}<em>{accent}</em></>}</Heading>
   {description && <p class="page-description">{description}</p>}
   {note && <p class="page-note">{note}</p>}
  </div>
