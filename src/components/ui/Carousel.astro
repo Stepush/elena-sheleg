@@ -1,0 +1,93 @@
+---
+import Button from './Button.astro';
+interface Props { label: string; total: number; previousLabel?: string; nextLabel?: string }
+const {label,total,previousLabel='Предыдущий слайд',nextLabel='Следующий слайд'}=Astro.props;
+---
+<div class="ui-carousel" data-carousel>
+ <div class="carousel-track" tabindex="0" role="region" aria-label={label}><slot/></div>
+ <div class="carousel-controls" hidden>
+  <span class="carousel-position" aria-live="polite" aria-atomic="true">1 / {total}</span>
+  <div class="carousel-buttons">
+   <Button variant="outline" class="button-icon" data-previous aria-label={previousLabel} disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></Button>
+   <Button variant="outline" class="button-icon" data-next aria-label={nextLabel}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></Button>
+  </div>
+ </div>
+</div>
+<script>
+ const initialized = new WeakSet<HTMLElement>();
+ function initializeCarousels() {
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach(carousel => {
+   if (initialized.has(carousel)) return;
+   initialized.add(carousel);
+   const track = carousel.querySelector<HTMLElement>('.carousel-track')!;
+   const slides = Array.from(track.children) as HTMLElement[];
+   const previous = carousel.querySelector<HTMLButtonElement>('[data-previous]')!;
+   const next = carousel.querySelector<HTMLButtonElement>('[data-next]')!;
+   const position = carousel.querySelector<HTMLElement>('.carousel-position')!;
+   const controls = carousel.querySelector<HTMLElement>('.carousel-controls')!;
+   const update = () => {
+    const bounds = track.getBoundingClientRect();
+    const visible = slides.map((slide,index) => ({index,bounds:slide.getBoundingClientRect()}))
+     .filter(slide => slide.bounds.left >= bounds.left - 2 && slide.bounds.right <= bounds.right + 2);
+    if (visible.length) {
+     const first = visible[0].index + 1;
+     const last = visible[visible.length - 1].index + 1;
+     position.textContent = `${first === last ? first : `${first}–${last}`} / ${slides.length}`;
+    }
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+   };
+   const move = (direction: number) => {
+    const step = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+    track.scrollBy({left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+   };
+   previous.addEventListener('click', () => move(-1));
+   next.addEventListener('click', () => move(1));
+   track.addEventListener('keydown', event => {
+    if (event.target !== track || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === 'ArrowRight' ? 1 : -1);
+   });
+   track.addEventListener('scroll', update, {passive:true});
+   new ResizeObserver(update).observe(track);
+   controls.hidden = false;
+   update();
+  });
+ }
+ initializeCarousels();
+ document.addEventListener('astro:page-load', initializeCarousels);
+</script>
+<style>
+.carousel-track {
+ display: flex;
+ gap: var(--space-6);
+ overflow-x: auto;
+ scroll-snap-type: x mandatory;
+ scrollbar-width: none;
+ overscroll-behavior-x: contain;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-track :global(> *) {
+ flex: 0 0 calc((100% - var(--space-6)) / 2);
+ min-width: 0;
+ scroll-snap-align: start;
+}
+.carousel-track:focus-visible { outline-offset: 3px; }
+.carousel-controls {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ margin-top: var(--space-6);
+ gap: var(--space-4);
+}
+.carousel-controls[hidden] { display: none; }
+.carousel-position {
+ font-size: var(--type-label);
+ color: var(--text-muted);
+ font-variant-numeric: tabular-nums;
+}
+.carousel-buttons { display: flex; gap: var(--space-3); }
+@media(max-width:760px) {
+ .carousel-track :global(> *) { flex-basis: 100%; }
+}
+</style>

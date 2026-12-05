@@ -1,0 +1,78 @@
+---
+interface Props { title: string; open?: boolean }
+const {title,open=false}=Astro.props;
+---
+<details class="ui-accordion" open={open}>
+ <summary>{title}</summary>
+ <div class="accordion-content"><slot/></div>
+</details>
+<script>
+ const initialized = new WeakSet<HTMLDetailsElement>();
+ function initializeAccordions() {
+  document.querySelectorAll<HTMLDetailsElement>('.ui-accordion').forEach(details => {
+   if (initialized.has(details)) return;
+   initialized.add(details);
+   const summary = details.querySelector('summary')!;
+   let animation: Animation | undefined;
+   let expanded = details.open;
+   summary.addEventListener('click', event => {
+    event.preventDefault();
+    expanded = !expanded;
+    const from = details.getBoundingClientRect().height;
+    animation?.cancel();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+     details.open = expanded;
+     return;
+    }
+    // Measure both native states; keep content rendered until closing finishes.
+    details.open = expanded;
+    const to = details.getBoundingClientRect().height;
+    details.open = true;
+    animation = details.animate(
+     [{height: `${from}px`, overflow: 'hidden'}, {height: `${to}px`, overflow: 'hidden'}],
+     {duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)'}
+    );
+    animation.onfinish = () => {
+     details.open = expanded;
+     animation = undefined;
+    };
+   });
+  });
+ }
+ initializeAccordions();
+ document.addEventListener('astro:page-load', initializeAccordions);
+</script>
+<style>
+.ui-accordion {
+ border-top: 1px solid var(--line);
+ font-size: var(--type-body);
+}
+.ui-accordion:last-child {
+ border-bottom: 1px solid var(--line);
+}
+summary {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--space-5);
+ padding: var(--space-5) 0;
+ list-style: none;
+ cursor: pointer;
+}
+summary::-webkit-details-marker {
+ display: none;
+}
+summary::after {
+ content: '+';
+ font-size: var(--icon-size);
+ color: var(--text-strong,var(--wine));
+}
+details[open] summary::after {
+ content: '−';
+}
+.accordion-content {
+ padding: 0 var(--space-8) var(--space-6) 0;
+ line-height: var(--leading-copy);
+ color: var(--text-muted,var(--muted));
+}
+</style>

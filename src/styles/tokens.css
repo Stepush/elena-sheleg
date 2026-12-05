@@ -1,0 +1,106 @@
+/* Brand primitives, semantic roles and responsive scales. Change the UI here. */
+:root {
+ --wine: #48151e;
+ --deep: #300e16;
+ --ruby: #8d2435;
+ --pink: #dca6b3;
+ --white: #f4f3f5;
+ --ink: #282226;
+ --text-muted-base: #72686e;
+ --muted: var(--text-muted-base);
+ --surface-page: var(--white);
+ --surface-soft: #eae6ec;
+ --surface-paper: #fff;
+ --text-inverse: var(--white);
+ --text-inverse-muted: #e1cbd1;
+ --text-inverse-secondary: #c4a6b0;
+ --line: rgba(72,21,30,.2);
+ --line-inverse: rgba(244,243,245,.25);
+ --focus: #bd647a;
+ --gold: #a47e45;
+ --gold-inverse: #d8bb86;
+ --surface-hover: rgba(72,21,30,.03);
+ --surface-hover-inverse: rgba(220,166,179,.07);
+ --shadow-overlay: 0 4px 18px rgba(48,14,22,.13);
+ --shadow-color: rgba(0,0,0,.13);
+ --dialog-backdrop: rgba(25,8,13,.92);
+ --serif: 'Cormorant Garamond',Georgia,serif;
+ --sans: 'Manrope',Arial,sans-serif;
+ --age-font: 'Age Mark',var(--sans);
+ --symbol-font: Arial,sans-serif;
+ --type-page: clamp(3rem,4.5vw,4.5rem);
+ --type-section: clamp(2.75rem,4.5vw,4.5rem);
+ --type-card: 2rem;
+ --type-body: 1rem;
+ --type-lead: 1.125rem;
+ --type-label: .875rem;
+ --type-meta: .75rem;
+ --type-price: 2.25rem;
+ --type-fact: 3.75rem;
+ --type-quote: 3.25rem;
+ --type-brand: 1.875rem;
+ --type-age: 2.625rem;
+ --type-art: 5.3125rem;
+ --icon-size: 1.5rem;
+ --leading-heading: 1.02;
+ --leading-card: 1.1;
+ --leading-body: 1.7;
+ --leading-copy: 1.9;
+ --tracking-heading: -.025em;
+ --space-1: .25rem;
+ --space-2: .5rem;
+ --space-3: .75rem;
+ --space-4: 1rem;
+ --space-5: 1.25rem;
+ --space-6: 1.5rem;
+ --space-7: 1.75rem;
+ --space-8: 2rem;
+ --space-10: 2.5rem;
+ --space-12: 3rem;
+ --space-14: 3.5rem;
+ --space-16: 4rem;
+ --space-section: 6.875rem;
+ --space-heading: 4rem;
+ --space-page-top: 3.4375rem;
+ --space-page-bottom: 2.5rem;
+ --container-max: 80rem;
+ --container-gutter: 7rem;
+ --control-height: 3.5rem;
+ --control-padding: .875rem .75rem;
+ --control-radius: 2px;
+ --control-gap: .625rem;
+ --tap-size: 2.75rem;
+ --motion-fast: .2s;
+ --motion-normal: .3s;
+}
+@media(max-width:1100px) {
+ :root {
+  --type-page: 3.75rem;
+  --type-card: 1.75rem;
+  --type-brand: 1.625rem;
+  --container-gutter: 4.5rem;
+ }
+}
+@media(max-width:960px) {
+ :root {
+  --type-page: 3.5rem;
+  --space-section: 5.3125rem;
+  --space-heading: 2.75rem;
+ }
+}
+@media(max-width:600px) {
+ :root {
+  --type-page: clamp(2.25rem,8.5vw,3.1875rem);
+  --type-section: clamp(2.25rem,9vw,2.8125rem);
+  --type-card: 1.625rem;
+  --type-price: 1.875rem;
+  --type-fact: 2.625rem;
+  --type-quote: 2.6875rem;
+  --type-brand: 1.4375rem;
+  --space-section: 4.0625rem;
+  --space-heading: 2.25rem;
+  --space-page-top: 2.1875rem;
+  --space-page-bottom: 2rem;
+  --container-gutter: 2.75rem;
+ }
+}

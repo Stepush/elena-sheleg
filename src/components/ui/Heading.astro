@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'h2'> {
+ as?: 'h1' | 'h2' | 'h3';
+ size?: 'page' | 'section' | 'card' | 'label' | 'quote';
+}
+const {as:Tag='h2',size=Tag==='h1'?'page':Tag==='h3'?'card':'section',class:className,...attributes}=Astro.props;
+---
+<Tag class:list={['ui-heading',`ui-heading--${size}`,className]} {...attributes}><slot/></Tag>

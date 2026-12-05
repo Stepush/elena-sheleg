@@ -9,10 +9,11 @@
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
-    "build": "astro build && node --test tests/layout-stability.test.mjs tests/layout-rules.test.mjs tests/astro-hmr.test.mjs tests/stable-style-reload.test.mjs",
+    "build": "astro build && node --test tests/layout-stability.test.mjs tests/layout-rules.test.mjs tests/astro-hmr.test.mjs tests/stable-style-reload.test.mjs tests/ui-system.test.mjs",
     "preview": "astro preview --host 127.0.0.1",
     "check:layout": "node --test tests/layout-stability.test.mjs tests/layout-rules.test.mjs",
-    "preview:layout": "node scripts/preview-layout.mjs"
+    "preview:layout": "node scripts/preview-layout.mjs",
+    "check:ui": "node --test tests/ui-system.test.mjs"
   },
   "dependencies": {
     "astro": "^6.0.0",

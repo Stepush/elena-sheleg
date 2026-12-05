@@ -1,22 +1,52 @@
-<section class="section additional-services" id="additional-services" aria-labelledby="additional-services-title">
+---
+import Heading from './ui/Heading.astro';
+import Price from './ui/Price.astro';
+---
+<section class="section additional-services theme-light" id="additional-services" aria-labelledby="additional-services-title">
  <div class="container">
-  <h2 id="additional-services-title">Дополнительные услуги</h2>
+  <Heading as="h2" id="additional-services-title">Дополнительные услуги</Heading>
   <div class="additional-services-list">
    <article class="additional-service">
-    <h3>Повторная консультация</h3>
-    <span class="price">50<small>BYN</small></span>
+    <Heading as="h3">Повторная консультация</Heading>
+    <Price value={50}/>
    </article>
    <article class="additional-service">
-    <div><h3>Онлайн-поддержка</h3><p>Посредством удобного мессенджера · 1 месяц</p></div>
-    <span class="price">100<small>BYN</small></span>
+    <div><Heading as="h3">Онлайн-поддержка</Heading><p>Посредством удобного мессенджера · 1 месяц</p></div>
+    <Price value={100}/>
    </article>
   </div>
  </div>
 </section>
 
 <style>
- .additional-services{background:#fff;color:var(--ink)}
- .additional-services-list,.additional-service{border-color:var(--line)}
- .additional-service .price{color:var(--wine)}
- .additional-service p{color:var(--muted)}
+.additional-services :global(h2) {
+ margin-bottom: var(--space-heading);
+}
+.additional-services-list {
+ border-top: 1px solid var(--line);
+}
+.additional-service {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: var(--space-8);
+ padding: var(--space-7) var(--space-5);
+ border-bottom: 1px solid var(--line);
+}
+.additional-service p {
+ margin-top: var(--space-3);
+ color: var(--text-muted);
+ font-size: var(--type-label);
+}
+.additional-service :global(.price) {
+ flex-shrink: 0;
+ margin-left: auto;
+ text-align: right;
+}
+@media(max-width:600px) {
+ .additional-service {
+  gap: var(--space-5);
+  padding: var(--space-6) var(--space-3);
+ }
+}
 </style>

@@ -1,56 +1,28 @@
 ---
-import BookingLinks from '../components/BookingLinks.astro';
-import ServiceIncludes from '../components/ServiceIncludes.astro';
+import Heading from '../components/ui/Heading.astro';
+import Accordion from '../components/ui/Accordion.astro';
 import Layout from '../layouts/Layout.astro';
 import AdditionalServices from '../components/AdditionalServices.astro';
 import ClientReviews from '../components/ClientReviews.astro';
-import PageIntro from '../components/PageIntro.astro';
 import {services,faqs} from '../data/site';
+import PageIntro from '../components/PageIntro.astro';
+import ServiceDetail from '../components/ServiceDetail.astro';
 ---
-<Layout title="Услуги и цены"><PageIntro compact wave showLabel={false} label="Услуги" title="Выберите свой" accent="первый шаг." description="От знакомства со своим рационом до регулярной поддержки. Все встречи проходят онлайн. Услуги для клиентов от 18 лет."/>
- <section class="section work-formats detailed-formats" aria-label="Форматы индивидуальной работы">
-  <div class="container"><div class="services-list">
-   {services.map(s => <article class="service-preview" id={s.id} aria-labelledby={`${s.id}-title`}>
-    <span class="number">{s.number}</span>
-    <div class="service-intro">
-     <div class="service-title"><h2 id={`${s.id}-title`}>{s.name}</h2></div>
-     <div class="service-copy">
-      <p class="service-duration">({s.duration})</p>
-      {s.id === 'program' && <div class="service-badge-container"><span class="service-badge">Популярный выбор</span></div>}
-      <p class="service-description">{s.description}</p>
-     </div>
-    </div>
-    <div class="service-summary">
-     <span class="service-includes-label">Включает:</span>
-     <ServiceIncludes items={s.includes}/>
-     {s.result && <p class="service-summary-result"><strong>С чем вы уйдёте:</strong> {s.result}</p>}
-    </div>
-    <span class="price">{s.price}<small>BYN</small></span>
-    <div class="detail-booking">{s.note && <p>{s.note}</p>}<BookingLinks/></div>
-   </article>)}
-  </div></div>
+<Layout title="Услуги и цены">
+ <PageIntro variant="light" title="Услуги" accent="и цены." description="Индивидуальные онлайн-консультации и сопровождение. Для клиентов от 18 лет." titleId="services-title"/>
+ <section class="section service-details theme-light" aria-label="Форматы индивидуальной работы">
+  <div class="container"><div class="services-list">{services.map(service => <ServiceDetail service={service}/>)}</div></div>
  </section>
  <AdditionalServices/>
- <section class="section faq-section"><div class="container faq-layout"><div><span class="eyebrow">ВОПРОСЫ И ОТВЕТЫ</span><h2>Прежде чем<br/><em>мы начнём.</em></h2></div><div class="faq-list">{faqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+ <section class="section faq-section theme-soft"><div class="container faq-layout"><div><span class="eyebrow">ВОПРОСЫ И ОТВЕТЫ</span><Heading as="h2">Прежде чем<br/><em>мы начнём.</em></Heading></div><div class="faq-list">{faqs.map(([q,a])=><Accordion title={q}>{a}</Accordion>)}</div></div></section>
  <ClientReviews/>
 </Layout>
 
 <style>
- .detailed-formats{padding-top:0;background:#fff;color:var(--ink);--line:rgba(72,21,30,.2);--muted:#72686e}
- .detailed-formats .price,.detailed-formats .service-includes-label,.detailed-formats .service-summary-result{color:var(--wine)}
- .detailed-formats .service-intro .service-duration{color:var(--ruby)}
- .detailed-formats .service-badge{border-radius:0}
- .detailed-formats .service-preview::before{content:none}
- .detailed-formats .service-summary-result{background:var(--white);padding:20px;line-height:1.8;margin-top:32px}
- .service-summary-result strong{display:block;margin-bottom:8px}
- .detailed-formats .service-summary :global(.service-gift){color:var(--wine)}
- .detailed-formats :global(.gift-icon){color:#a47e45}
- .detailed-formats :global(.service-plus){color:#a47e45;border-color:#a47e4560}
- .service-preview{scroll-margin-top:100px}
- .service-title h2{font-size:var(--service-heading-size);line-height:1.02;letter-spacing:0}
- .detail-booking{grid-column:2 / -1;margin-top:24px}
- .detail-booking p{margin-bottom:16px;font-size:14px;color:var(--muted)}
- .detail-booking :global(.booking-socials){color:var(--wine)}
- @media(min-width:961px){.detail-booking{grid-column:3;grid-row:4}}
- @media(max-width:600px){.detail-booking{margin-top:0}}
+:global(#services-title + .page-description) {
+ max-width: none;
+}
+.service-details {
+ padding-top: 0;
+}
 </style>

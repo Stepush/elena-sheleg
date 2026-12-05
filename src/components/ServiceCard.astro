@@ -1,0 +1,80 @@
+---
+import Heading from './ui/Heading.astro';
+import Badge from './ui/Badge.astro';
+import Price from './ui/Price.astro';
+import type { services } from '../data/site';
+interface Props { service: (typeof services)[number] }
+const {service:s}=Astro.props;
+---
+<a class:list={['format-card',s.id==='program' && 'format-card--popular']} href={`/services/#${s.id}`} aria-labelledby={`format-${s.id}`}>
+ <Heading as="h3" id={`format-${s.id}`}>{s.name}</Heading>
+ {s.id==='program' && <Badge>Популярный выбор</Badge>}
+ <p class="format-description">{s.description}</p>
+ <p class="format-duration">{s.duration}</p>
+ <div class="format-card-action"><Price value={s.price}/><span class="format-more">Подробнее <span aria-hidden="true">↗</span></span></div>
+</a>
+<style>
+.format-card {
+ position: relative;
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
+ padding: var(--space-7);
+ border: 1px solid var(--line);
+ transition: background var(--motion-fast),border-color var(--motion-fast);
+}
+.format-card:hover,.format-card:focus-visible {
+ background: var(--surface-hover-inverse);
+ border-color: var(--pink);
+}
+.format-card :global(.ui-badge) {
+ position: absolute;
+ bottom: calc(100% + 1px);
+ right: -1px;
+}
+.format-description {
+ margin-top: var(--space-5);
+ color: var(--text-muted);
+ font-size: var(--type-body);
+}
+.format-duration {
+ margin-top: var(--space-3);
+ margin-bottom: var(--space-5);
+ color: var(--accent);
+ font-size: var(--type-label);
+}
+.format-card-action {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ gap: var(--space-6);
+ margin-top: auto;
+}
+.format-more {
+ display: inline-flex;
+ align-items: center;
+ gap: var(--space-3);
+ font-size: var(--type-label);
+ white-space: nowrap;
+ transition: color var(--motion-fast);
+}
+.format-more span {
+ font-size: var(--icon-size);
+ line-height: 1;
+ transition: transform var(--motion-fast);
+}
+.format-card:hover .format-more,.format-card:focus-visible .format-more {
+ color: var(--accent);
+}
+.format-card:hover .format-more span,.format-card:focus-visible .format-more span {
+ transform: translate(2px,-2px);
+}
+@media(max-width:600px) {
+ .format-card {
+  padding: var(--space-6);
+ }
+ .format-card--popular {
+  margin-top: var(--space-7);
+ }
+}
+</style>

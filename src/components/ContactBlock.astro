@@ -1,6 +1,7 @@
 ---
+import Heading from './ui/Heading.astro';
 import BookingLinks from './BookingLinks.astro';
 ---
-<section class="contact-band" aria-labelledby="contact-title">
- <div class="container contact-band-inner"><div><span class="eyebrow">НАЧНЁМ С ВАШЕЙ ИСТОРИИ</span><h2 id="contact-title">Забота о себе<br/>начинается <em>с диалога.</em></h2></div><div class="contact-band-side"><p>Расскажите, что вас беспокоит.<br/>Вместе определим, с чего лучше начать.</p><BookingLinks/><span class="small">Онлайн · Понедельник — суббота</span></div></div>
+<section class="contact-band theme-wine" aria-labelledby="contact-title">
+ <div class="container contact-band-inner"><div><span class="eyebrow">НАЧНЁМ С ВАШЕЙ ИСТОРИИ</span><Heading as="h2" id="contact-title">Забота о себе<br/>начинается <em>с диалога.</em></Heading></div><div class="contact-band-side"><p>Расскажите, что вас беспокоит.<br/>Вместе определим, с чего лучше начать.</p><BookingLinks/><span class="small">Онлайн · Понедельник — суббота</span></div></div>
 </section>

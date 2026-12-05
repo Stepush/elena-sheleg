@@ -1,15 +1,16 @@
 ---
+import Heading from '../components/ui/Heading.astro';
 import Layout from '../layouts/Layout.astro';
 
 ---
 <Layout title="Обо мне">
- <section class="page-intro about-intro" aria-labelledby="about-title">
+ <section class="page-intro about-intro theme-wine" aria-labelledby="about-title">
   <div class="container">
    
    <div class="about-intro-grid">
     <div class="about-intro-copy">
      <span class="eyebrow">Давайте познакомимся</span>
-     <h1 id="about-title">Я Елена Шелег,<br/><em>нутрициолог.</em></h1>
+     <Heading as="h1" id="about-title">Я Елена Шелег,<br/><em>нутрициолог.</em></Heading>
      <p>Помогаю разобраться в питании и найти решения, которые вписываются в вашу жизнь — без жёстких диет и сложных правил.</p>
     </div>
     <figure class="about-portrait">
@@ -19,31 +20,128 @@ import Layout from '../layouts/Layout.astro';
   </div>
  </section>
  <section class="section"><div class="container prose-grid philosophy-grid"><span class="eyebrow">МОЯ ФИЛОСОФИЯ</span><div class="prose" data-reveal><p class="lead">За одной и той же проблемой у разных людей могут стоять совершенно разные причины.</p><p>Я не верю в универсальные схемы и волшебные таблетки. Для меня важно разобраться в ситуации: как вы питаетесь, как живёте, что вас беспокоит и что действительно можно изменить.</p><p>Я люблю докапываться до деталей, искать взаимосвязи и объяснять сложные вещи простым языком. А главное — находить решения, которые можно применять в обычной жизни.</p><dl class="hero-facts about-facts" aria-label="Опыт и обучение"><div><dt>3+</dt><dd>года практического<br/>опыта</dd></div><div><dt>100+</dt><dd>клиентов</dd></div><div><dt>3000+</dt><dd>часов профессионального<br/>обучения</dd></div></dl></div></div></section>
- <section class="section manifesto family-section"><div class="container manifesto-grid"><figure class="family-photo" data-reveal><img src="/images/elena-sheleg-family-editorial.png" alt="Елена Шелег с мужем и тремя детьми на природе" width="1462" height="1076" loading="lazy"/></figure><div data-reveal><h2>И ещё я мама<br/><em>троих детей.</em></h2><p>Я прекрасно знаю, каково это — пытаться всё успеть, придумывать, чем накормить семью, и находить время для себя, когда кажется, что его просто нет.</p><p>Поэтому я за здоровое питание без фанатизма, многочасового стояния у плиты и необходимости готовить каждому члену семьи отдельное блюдо.</p></div></div></section>
- <section class="section"><div class="container prose-grid professional-grid"><span class="eyebrow">ПРОФЕССИОНАЛЬНЫЙ ИНТЕРЕС</span><div class="prose" data-reveal><h2>Питание, кожа<br/><em>и здоровье волос.</em></h2><p>Трихология — ещё одно направление, которому я посвятила немало времени и обучения. Меня особенно интересует связь питания, нутритивного статуса и здоровья волос.</p><p>Поэтому в вопросах выпадения волос я могу посмотреть на ситуацию со стороны питания.</p><div class="pull-quote">Сложное — объяснить.<br/>Важное — заметить.<br/><em>Изменения — вписать в жизнь.</em></div><p>Постоянно слежу за последними новостями в сфере нутрициологии и трихологии и продолжаю профессиональное обучение.</p></div></div></section>
+ <section class="section manifesto family-section theme-wine"><div class="container manifesto-grid"><figure class="family-photo" data-reveal><img src="/images/elena-sheleg-family-editorial.png" alt="Елена Шелег с мужем и тремя детьми на природе" width="1462" height="1076" loading="lazy"/></figure><div data-reveal><Heading as="h2">И ещё я мама<br/><em>троих детей.</em></Heading><p>Я прекрасно знаю, каково это — пытаться всё успеть, придумывать, чем накормить семью, и находить время для себя, когда кажется, что его просто нет.</p><p>Поэтому я за здоровое питание без фанатизма, многочасового стояния у плиты и необходимости готовить каждому члену семьи отдельное блюдо.</p></div></div></section>
+ <section class="section"><div class="container prose-grid professional-grid"><span class="eyebrow">ПРОФЕССИОНАЛЬНЫЙ ИНТЕРЕС</span><div class="prose" data-reveal><Heading as="h2">Питание, кожа<br/><em>и здоровье волос.</em></Heading><p>Трихология — ещё одно направление, которому я посвятила немало времени и обучения. Меня особенно интересует связь питания, нутритивного статуса и здоровья волос.</p><p>Поэтому в вопросах выпадения волос я могу посмотреть на ситуацию со стороны питания.</p><div class="pull-quote">Сложное — объяснить.<br/>Важное — заметить.<br/><em>Изменения — вписать в жизнь.</em></div><p>Постоянно слежу за последними новостями в сфере нутрициологии и трихологии и продолжаю профессиональное обучение.</p></div></div></section>
 </Layout>
 
 <style>
- @media(min-width:961px){.philosophy-grid>.eyebrow{padding-top:14px}.professional-grid>.eyebrow{padding-top:17.5px}}
- .professional-grid .pull-quote{border-block:0;padding-bottom:0;margin-bottom:24px;font-size:52px}
- .professional-grid .pull-quote em{color:var(--ruby)}
- @media(max-width:600px){.professional-grid .pull-quote{font-size:43px}}
- .about-facts dt{color:var(--wine)}
- .about-facts dd{color:var(--muted)}
- .family-section .manifesto-grid{grid-template-columns:1.15fr 1fr;gap:clamp(40px,5vw,80px)}
- .family-photo{margin:0;min-width:0}
- .family-photo img{width:100%;height:auto}
- @media(max-width:960px){.family-section .manifesto-grid{grid-template-columns:1fr;gap:40px}.family-section p{max-width:640px}}
- .about-intro{padding:38px 0 64px;overflow:hidden}
- 
- .about-intro-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
- .about-intro-copy{padding-bottom:30px}
- .about-intro h1{font-size:clamp(48px,4.5vw,72px)}
- .about-intro p{max-width:420px;margin-top:40px;line-height:1.9}
- .about-portrait{position:relative;width:100%;max-width:430px;margin:0 0 0 auto}
- .about-portrait::before{content:'';position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(220,166,179,.3);pointer-events:none}
- .about-portrait img{position:relative;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
- @media(max-width:1100px){.about-intro h1{font-size:60px}}
- @media(max-width:960px){.about-intro-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:35px}.about-intro h1{font-size:56px}}
- @media(max-width:600px){.about-intro{padding:30px 0 48px}.about-intro-grid{grid-template-columns:1fr;gap:32px}.about-intro-copy{padding:0}.about-intro h1{font-size:clamp(36px,8.5vw,51px)}.about-intro p{margin-top:32px;max-width:390px}.about-portrait{max-width:380px;margin:0 auto 0 0;width:calc(100% - 12px)}.about-portrait::before{inset:12px -12px -12px 12px}}
+@media(min-width:961px) {
+ .philosophy-grid>.eyebrow {
+  padding-top: 14px;
+ }
+ .professional-grid>.eyebrow {
+  padding-top: 17.5px;
+ }
+}
+.professional-grid .pull-quote {
+ border-block: 0;
+ padding-bottom: 0;
+ margin-bottom: var(--space-6);
+ font-size: var(--type-quote);
+}
+.professional-grid .pull-quote em {
+ color: var(--ruby);
+}
+@media(max-width:600px) {
+ .professional-grid .pull-quote {
+  font-size: var(--type-quote);
+ }
+}
+.about-facts dt {
+ color: var(--wine);
+}
+.about-facts dd {
+ color: var(--muted);
+}
+.family-section .manifesto-grid {
+ grid-template-columns: 1.15fr 1fr;
+ gap: clamp(var(--space-10),5vw,80px);
+}
+.family-photo {
+ margin: 0;
+ min-width: 0;
+}
+.family-photo img {
+ width: 100%;
+ height: auto;
+}
+@media(max-width:960px) {
+ .family-section .manifesto-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
+ }
+ .family-section p {
+  max-width: 640px;
+ }
+}
+.about-intro {
+ padding: 38px 0 var(--space-16);
+ overflow: hidden;
+}
+.about-intro-grid {
+ display: grid;
+ grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+ gap: clamp(var(--space-10),6vw,96px);
+ align-items: center;
+}
+.about-intro-copy {
+ padding-bottom: 30px;
+}
+.about-intro p {
+ max-width: 420px;
+ margin-top: var(--space-10);
+ color: var(--text-muted);
+ line-height: var(--leading-copy);
+}
+.about-portrait {
+ position: relative;
+ width: 100%;
+ max-width: 430px;
+ margin: 0 0 0 auto;
+}
+.about-portrait::before {
+ content: '';
+ position: absolute;
+ inset: 16px -16px -16px 16px;
+ border: 1px solid color-mix(in srgb,var(--pink) 30%,transparent);
+ pointer-events: none;
+}
+.about-portrait img {
+ position: relative;
+ width: 100%;
+ height: auto;
+ aspect-ratio: 4/5;
+ object-fit: cover;
+ object-position: center 30%;
+}
+@media(max-width:960px) {
+ .about-intro-grid {
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  gap: 35px;
+ }
+}
+@media(max-width:600px) {
+ .about-intro {
+  padding: 30px 0 var(--space-12);
+ }
+ .about-intro-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+ }
+ .about-intro-copy {
+  padding: 0;
+ }
+ .about-intro p {
+  margin-top: var(--space-8);
+  max-width: 390px;
+ }
+ .about-portrait {
+  max-width: 380px;
+  margin: 0 auto 0 0;
+  width: calc(100% - 12px);
+ }
+ .about-portrait::before {
+  inset: 12px -12px -12px 12px;
+ }
+}
 </style>

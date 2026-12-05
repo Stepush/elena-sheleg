@@ -8,3 +8,58 @@ const { items } = Astro.props;
   {item === '+' ? <span class="service-plus" aria-label="Дополнительно">+</span> : item.startsWith('Подарок: ') ? <><span class="gift-icon" role="img" aria-label="Подарок"><Icon name="gift" size={23}/></span><span>{item.slice('Подарок: '.length)}</span></> : item}
  </li>)}
 </ul>
+<style>
+.service-includes {
+ list-style: none;
+ padding: 0;
+ margin: 0;
+ color: var(--text-muted,var(--muted));
+ font-size: var(--type-label);
+ line-height: 1.8;
+}
+li {
+ position: relative;
+ padding-left: 33px;
+}
+li+li {
+ margin-top: var(--space-1);
+}
+li:not(.service-gift):not(.service-extra)::before {
+ content: '•';
+ position: absolute;
+ left: 0;
+ top: 0;
+ width: 23px;
+ text-align: center;
+}
+.service-gift {
+ display: grid;
+ grid-template-columns: 23px minmax(0,1fr);
+ gap: 10px;
+ padding-left: 0;
+ margin-top: var(--space-4);
+ color: var(--text-strong,var(--wine));
+}
+.gift-icon {
+ display: inline-flex;
+ color: var(--gold);
+ padding-top: 1px;
+}
+.service-extra {
+ padding-left: 0;
+ margin-block: var(--space-4);
+}
+.service-plus {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ width: 34px;
+ height: 34px;
+ border: 1px solid color-mix(in srgb,var(--gold) 38%,transparent);
+ border-radius: 50%;
+ font-family: var(--serif);
+ font-size: var(--icon-size);
+ line-height: 1;
+ color: var(--gold);
+}
+</style>

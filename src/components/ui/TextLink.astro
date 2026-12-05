@@ -1,0 +1,6 @@
+---
+import type {HTMLAttributes} from 'astro/types';
+interface Props extends HTMLAttributes<'a'> { arrow?: boolean }
+const {arrow=true,class:className,...attributes}=Astro.props;
+---
+<a class:list={['text-link',className]} {...attributes}><slot/>{arrow && <span aria-hidden="true">↗</span>}</a>

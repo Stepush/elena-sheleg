@@ -1,12 +1,64 @@
 ---
+import Heading from '../components/ui/Heading.astro';
 import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Badge from '../components/ui/Badge.astro';
 const articles = [{slug:'food-diary',title:'Дневник питания',desc:'Как собрать наблюдения о своём рационе перед консультацией.',label:'ПОДГОТОВКА К КОНСУЛЬТАЦИИ',visual:'image',word:''},{slug:'first-meeting',title:'Как подготовиться к первой встрече',desc:'Что записать заранее, чтобы обсудить самое важное.',label:'ПЕРВЫЙ ШАГ',visual:'consultation',word:''}];
 ---
 <Layout title="Инфо-продукты" description="Материалы Елены Шелег о подготовке к консультации и организации питания в повседневной жизни.">
- <section class="section"><div class="container resource-grid">{articles.map(a=><article class="resource-card" data-reveal><a href={`/info-products/${a.slug}/`} class:list={['resource-visual',`visual-${a.visual}`]} aria-label={a.title}>{a.visual==='image'?<img src="/images/food-diary.png" alt="Открытый дневник питания с записями приёмов пищи" width="1536" height="1024" loading="lazy"/>:a.visual==='consultation'?<img src="/images/first-meeting.png" alt="Клиент и консультант по питанию на приёме" width="1536" height="1024" loading="lazy"/>:<span class="visual-word">{a.word}</span>}{['food-diary','first-meeting'].includes(a.slug) && <span class="free-badge">Бесплатно</span>}</a><span class="eyebrow">{a.label}</span><h2><a href={`/info-products/${a.slug}/`}>{a.title}</a></h2><p>{a.desc}</p><a href={`/info-products/${a.slug}/`} class="text-link" aria-label={`Читать: ${a.title}`}>Читать материал <span aria-hidden="true">↗</span></a></article>)}</div></section>
+ <PageIntro variant="light" title="Инфо-продукты"/>
+ <section class="section resource-section"><div class="container resource-grid">{articles.map(a=><article class="resource-card" data-reveal><div class:list={['resource-visual',`visual-${a.visual}`]}>{a.visual==='image'?<img src="/images/food-diary.png" alt="Открытый дневник питания с записями приёмов пищи" width="1536" height="1024" loading="lazy"/>:a.visual==='consultation'?<img src="/images/first-meeting.png" alt="Клиент и консультант по питанию на приёме" width="1536" height="1024" loading="lazy"/>:<span class="visual-word">{a.word}</span>}{['food-diary','first-meeting'].includes(a.slug) && <Badge variant="neutral" class="free-badge">Бесплатно</Badge>}</div><span class="eyebrow">{a.label}</span><Heading as="h2" size="card"><a class="resource-link" href={`/info-products/${a.slug}/`}>{a.title}</a></Heading><p>{a.desc}</p></article>)}</div></section>
 </Layout>
 
 <style>
- .resource-visual img{object-position:center}
- .free-badge{position:absolute;top:18px;left:18px;padding:8px 14px;background:var(--white);color:var(--wine);font-size:12px;font-weight:500;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;z-index:1}
+.resource-section {
+ padding-top: 0;
+}
+.resource-card {
+ position: relative;
+ transition: border-color .2s ease;
+}
+.resource-link::after {
+ content: '';
+ position: absolute;
+ inset: 0;
+ z-index: 2;
+}
+.resource-link:focus-visible {
+ outline: none;
+}
+.resource-link:focus-visible::after {
+ outline: 2px solid var(--ruby);
+ outline-offset: 6px;
+}
+.resource-card:hover,
+.resource-card:focus-within {
+ border-color: var(--ruby);
+}
+.resource-card:hover .resource-link,
+.resource-card:focus-within .resource-link {
+ color: var(--ruby);
+}
+.resource-card:focus-within img {
+ transform: scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+ .resource-card,
+ .resource-visual img {
+  transition: none;
+ }
+ .resource-card:hover img,
+ .resource-card:focus-within img {
+  transform: none;
+ }
+}
+.resource-visual img {
+ object-position: center;
+}
+.resource-visual :global(.free-badge) {
+ position: absolute;
+ top: var(--space-4);
+ left: var(--space-4);
+ z-index: 1;
+}
 </style>

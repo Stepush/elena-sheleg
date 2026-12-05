@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Heading from '../components/ui/Heading.astro';
+import Button from '../components/ui/Button.astro';
+import DisclosureButton from '../components/ui/DisclosureButton.astro';
+import Badge from '../components/ui/Badge.astro';
+import Price from '../components/ui/Price.astro';
+import TextLink from '../components/ui/TextLink.astro';
+import Accordion from '../components/ui/Accordion.astro';
+import PageIntro from '../components/PageIntro.astro';
+import BookingLinks from '../components/BookingLinks.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ServiceDetail from '../components/ServiceDetail.astro';
+import ClientReviews from '../components/ClientReviews.astro';
+import {services} from '../data/site';
+// Development reference, deliberately excluded from the public product.
+if (import.meta.env.PROD) return Astro.redirect('/404.html',302);
+---
+<Layout title="UI kit">
+ <PageIntro variant="light" title="UI kit" description="Живая библиотека компонентов. Доступна только в режиме разработки."/>
+ {(['light','wine','deep','soft'] as const).map(theme => <section class:list={['section',`theme-${theme}`]}>
+  <div class="container kit-stack">
+   <span class="eyebrow">Тема: {theme}</span>
+   <Heading as="h2">Общая типографика <em>и акценты.</em></Heading>
+   <Heading as="h3">Заголовок карточки</Heading>
+   <p>Основной текст: понятный, спокойный и читаемый на любом экране.</p>
+   <div class="kit-row"><Button>Основная кнопка</Button><Button variant="light">Светлая кнопка</Button><Button variant="outline">Контурная кнопка</Button></div>
+   <div class="kit-row"><Badge>Популярный выбор</Badge><Badge variant="neutral">Бесплатно</Badge><Price value={200}/></div>
+   <TextLink href="/services/">Посмотреть услуги</TextLink>
+   <BookingLinks/>
+  </div>
+ </section>)}
+ <section class="section theme-light"><div class="container kit-stack">
+  <Heading as="h2">Результат и раскрывающийся блок</Heading>
+  <p class="ui-result"><strong>С чем вы уйдёте:</strong>С понятным планом и конкретными первыми шагами.</p>
+  <details><DisclosureButton count={6}>Другие сертификаты</DisclosureButton><p>Открытое состояние: белая кнопка, винный текст и минус. Повторный клик закрывает блок.</p></details>
+  <div><Accordion title="Как выбрать формат работы?">Напишите мне, и мы обсудим подходящий формат.</Accordion></div>
+ </div></section>
+ <section class="section theme-wine"><div class="container kit-stack">
+  <Heading as="h2">Краткая карточка</Heading>
+  <div class="kit-cards"><ServiceCard service={services[0]}/><ServiceCard service={services[1]}/></div>
+ </div></section>
+ <section class="section theme-light"><div class="container kit-stack">
+  <Heading as="h2">Подробная услуга</Heading>
+  <div class="services-list"><ServiceDetail service={services[0]}/></div>
+ </div></section>
+ <ClientReviews/>
+</Layout>
+<style>
+ .kit-stack{display:grid;gap:var(--space-8)}
+ .kit-row{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-6)}
+ .kit-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-7);margin-top:var(--space-8)}
+ @media(max-width:600px){.kit-cards{grid-template-columns:1fr}}
+</style>

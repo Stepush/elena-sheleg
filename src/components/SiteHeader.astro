@@ -1,0 +1,10 @@
+---
+import BookingLinks from './BookingLinks.astro';
+interface Props { home?: boolean }
+const {home=false}=Astro.props;
+const nav = [['Обо мне','/about/'],['Образование','/education/'],['Услуги','/services/'],['Инфо-продукты','/info-products/']];
+const current=Astro.url.pathname;
+const isCurrent=(href:string)=>href==='/'?current==='/':current.startsWith(href);
+---
+ <div class:list={['header-space', home && 'header-space-home']}><header class:list={['site-header',home && 'header-home']}><div class="container header-inner"><a class="brand" href="/" aria-label="Елена Шелег — главная"><span class="brand-name">ЕЛЕНА ШЕЛЕГ</span></a><nav aria-label="Основная навигация" class="desktop-nav">{nav.map(([label,href])=><a href={href} aria-current={isCurrent(href)?'page':undefined}>{label}</a>)}</nav><BookingLinks compact/><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><span></span><span></span></button></div>
+ <nav id="mobile-menu" class="mobile-menu" aria-label="Мобильная навигация" hidden>{nav.map(([label,href],i)=><a href={href} aria-current={isCurrent(href)?'page':undefined}><span class="small">0{i+1}</span>{label}<span aria-hidden="true">↗</span></a>)}</nav></header></div>

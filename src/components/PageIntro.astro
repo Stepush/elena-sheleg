@@ -1,16 +1,45 @@
 ---
-import HeroWave from './HeroWave.astro';
-const {label,title,accent,description,showLabel=true,compact=false,wave=false} = Astro.props;
+import Heading from './ui/Heading.astro';
+interface Props {
+ title: string; accent?: string; description?: string; note?: string;
+ label?: string; showLabel?: boolean; variant?: 'light' | 'wine';
+ titleId?: string; breakTitle?: boolean;
+}
+const {title,accent,description,note,label,showLabel=Boolean(label),variant='wine',titleId='page-title',breakTitle=false}=Astro.props;
 ---
-<section class:list={['page-intro', compact && 'page-intro-compact', wave && 'page-intro-wave']}>{wave && <HeroWave/>}<div class="container">{showLabel && <span class="eyebrow">ЕЛЕНА ШЕЛЕГ / {label}</span>}<h1>{title}<br/><em>{accent}</em></h1>{description && <p>{description}</p>}</div></section>
-
+<section class:list={['page-intro',`page-intro--${variant}`,`theme-${variant}`]} aria-labelledby={titleId}>
+ <div class="container">
+  {showLabel && label && <span class="eyebrow">ЕЛЕНА ШЕЛЕГ / {label}</span>}
+  <Heading as="h1" id={titleId}>{title}{accent && <>{breakTitle ? <br/> : ' '}<em>{accent}</em></>}</Heading>
+  {description && <p class="page-description">{description}</p>}
+  {note && <p class="page-note">{note}</p>}
+ </div>
+</section>
 <style>
- .page-intro-wave{position:relative;isolation:isolate;overflow:hidden}
- .page-intro-wave>.container{position:relative;z-index:1}
- .page-intro-compact{padding-bottom:115px}
- .page-intro-compact h1{font-family:var(--serif);font-size:clamp(48px,4.5vw,72px);font-weight:400;line-height:1.04;letter-spacing:-.025em}
- .page-intro-compact p{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.9;letter-spacing:0;margin-top:40px}
- @media(max-width:1100px){.page-intro-compact h1{font-size:60px}}
- @media(max-width:960px){.page-intro-compact h1{font-size:56px}}
- @media(max-width:600px){.page-intro-compact{padding-bottom:79px}.page-intro-compact h1{font-size:clamp(36px,8.5vw,51px);line-height:1.07}.page-intro-compact p{margin-top:32px}}
+.page-intro {
+ padding: var(--space-page-top) 0 var(--space-page-bottom);
+}
+.page-intro--light {
+ padding-top: 0;
+}
+.page-intro--light>.container {
+ padding-top: var(--space-page-top);
+ border-top: 1px solid var(--line);
+}
+.eyebrow {
+ color: var(--accent);
+ margin-bottom: var(--space-5);
+}
+.page-description {
+ max-width: 640px;
+ margin-top: var(--space-4);
+ font-size: var(--type-body);
+ line-height: var(--leading-body);
+ color: var(--text-muted);
+}
+.page-note {
+ margin-top: var(--space-2);
+ font-size: var(--type-label);
+ color: var(--text-muted);
+}
 </style>

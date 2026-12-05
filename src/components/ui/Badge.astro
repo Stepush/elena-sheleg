@@ -1,0 +1,6 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+interface Props extends HTMLAttributes<'span'> { variant?: 'popular' | 'neutral' }
+const {variant='popular',class:className,...attributes}=Astro.props;
+---
+<span class:list={['ui-badge',`ui-badge--${variant}`,className]} {...attributes}><slot/></span>

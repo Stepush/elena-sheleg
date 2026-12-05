@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'a'> & HTMLAttributes<'button'> & { variant?: 'primary' | 'light' | 'outline' | 'plain' };
+const {href,variant='primary',class:className,...attributes}=Astro.props;
+const Tag=href?'a':'button';
+---
+<Tag href={href} class:list={['button',`button-${variant}`,className]} {...attributes}><slot/></Tag>

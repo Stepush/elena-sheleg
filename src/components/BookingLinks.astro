@@ -1,13 +1,14 @@
 ---
-import { socialIconPaths } from '../data/social-icons';
+import SocialIcon from './ui/SocialIcon.astro';
+import Button from './ui/Button.astro';
 import { bookingLinks } from '../data/site';
-const { compact = false, id, links = bookingLinks, footer = false } = Astro.props;
+const { compact = false, id, links = bookingLinks, footer = false, display = 'icons', showTitle = !compact } = Astro.props;
 ---
-<div class:list={['booking-socials', compact && 'booking-socials-header']} id={id} role="group" aria-label={footer ? 'Мессенджеры' : 'Записаться на консультацию'}>
- {!compact && <p class="booking-title">Записаться на консультацию</p>}
- <div class="booking-social-list">
-  {links.map(({name, href}) => <a class="booking-social-link" data-social={name.toLowerCase()} href={href || undefined} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} role={!href ? 'link' : undefined} aria-disabled={!href ? 'true' : undefined} aria-label={`${footer ? 'Связаться' : 'Записаться'} через ${name === 'Instagram' && footer ? 'Instagram Direct' : name}`} title={href ? name : `${name} — ссылка будет добавлена позже`}>
-   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d={socialIconPaths[name.toLowerCase()]} transform={name === 'Telegram' ? 'translate(1 1) scale(.93)' : undefined}/></svg>
+<div class:list={['booking-socials', compact && 'booking-socials-header', display==='buttons' && 'booking-socials-buttons']} id={id} role="group" aria-label={footer ? 'Мессенджеры' : 'Записаться на консультацию'}>
+ {showTitle && <p class="booking-title">Записаться на консультацию</p>}
+ <div class:list={['booking-social-list',display==='buttons' && 'booking-button-list']}>
+  {links.map(({name, href}) => display==='buttons' ? <Button variant="light" href={href || undefined} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} aria-label={`Записаться через ${name}`} disabled={!href}><SocialIcon name={name} size={24}/>{name}</Button> : <a class="booking-social-link" data-social={name.toLowerCase()} href={href || undefined} target={href ? '_blank' : undefined} rel={href ? 'noopener noreferrer' : undefined} role={!href ? 'link' : undefined} aria-disabled={!href ? 'true' : undefined} aria-label={`${footer ? 'Связаться' : 'Записаться'} через ${name === 'Instagram' && footer ? 'Instagram Direct' : name}`} title={href ? name : `${name} — ссылка будет добавлена позже`}>
+   <SocialIcon name={name}/>
   </a>)}
  </div>
 </div>

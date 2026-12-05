@@ -1,15 +1,83 @@
-.booking-socials{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:100%;min-width:0;color:var(--wine);flex-shrink:0}
-.booking-socials .booking-title{font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.5;letter-spacing:.01em;color:inherit;margin:0}
-.booking-social-list{display:flex;flex-wrap:wrap;gap:4px 12px;max-width:100%}
-.booking-socials .booking-social-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;color:inherit;text-decoration:none;transition:opacity .2s}
-.booking-social-link svg{display:block;flex-shrink:0}
-.booking-social-link[data-social=telegram] svg{width:28px;height:28px}
-.booking-social-link[href]:hover{opacity:.7}
-.booking-socials-header{gap:0}
-.booking-socials-header .booking-social-list{gap:0 10px}
-.booking-social-link[aria-disabled=true]{opacity:.5;cursor:default}
-.site-header .booking-socials,
-.hero .booking-socials,
-.contact-band .booking-socials,
-.site-footer .booking-socials{color:var(--white)}
-@media(prefers-reduced-motion:reduce){.booking-social-link{transition:none}}
+.booking-socials {
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ gap: var(--control-gap);
+ max-width: 100%;
+ min-width: 0;
+ color: var(--text-strong,var(--wine));
+ flex-shrink: 0;
+}
+.booking-title {
+ font-family: var(--sans);
+ font-size: var(--type-label);
+ font-weight: 500;
+ line-height: 1.5;
+ letter-spacing: 0;
+ color: inherit;
+ margin: 0;
+}
+.booking-social-list {
+ display: flex;
+ flex-wrap: wrap;
+ gap: var(--space-1) var(--space-3);
+ max-width: 100%;
+}
+.booking-social-link {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex: 0 0 var(--tap-size);
+ width: var(--tap-size);
+ height: var(--tap-size);
+ padding: 0;
+ border: 0;
+ border-radius: 0;
+ background: transparent;
+ color: inherit;
+ text-decoration: none;
+ transition: opacity var(--motion-fast);
+}
+.booking-social-link svg {
+ display: block;
+ flex-shrink: 0;
+}
+.booking-social-link[data-social=telegram] svg {
+ width: 28px;
+ height: 28px;
+}
+.booking-social-link[href]:hover {
+ opacity: .7;
+}
+.booking-socials-header {
+ gap: 0;
+}
+.booking-socials-header .booking-social-list {
+ gap: 0 var(--control-gap);
+}
+.booking-social-link[aria-disabled=true] {
+ opacity: .5;
+ cursor: default;
+}
+.site-header .booking-socials {
+ color: var(--white);
+}
+.booking-socials-buttons {
+ width: 100%;
+}
+.booking-button-list {
+ width: 100%;
+ display: grid;
+ grid-template-columns: repeat(4,minmax(0,1fr));
+ gap: var(--control-gap);
+}
+@media(max-width:700px) {
+ .booking-button-list {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+ }
+}
+@media(prefers-reduced-motion:reduce) {
+ .booking-social-link {
+  transition: none;
+ }
+}

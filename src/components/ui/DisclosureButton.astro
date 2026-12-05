@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'summary'> & { count?: number };
+const {count,class:className,...attributes}=Astro.props;
+---
+<summary class:list={['button button-disclosure',className]} {...attributes}>
+ <span><slot/></span>
+ {count !== undefined && <span class="button-disclosure-count">{count}</span>}
+ <span class="button-disclosure-icon" aria-hidden="true"><span class="button-disclosure-plus">+</span><span class="button-disclosure-minus">−</span></span>
+</summary>

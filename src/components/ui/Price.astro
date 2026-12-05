@@ -1,0 +1,5 @@
+---
+interface Props { value: number; currency?: string; class?: string }
+const {value,currency='BYN',class:className}=Astro.props;
+---
+<span class:list={['price',className]}>{value}<small>{currency}</small></span>

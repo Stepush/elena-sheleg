@@ -1,17 +1,20 @@
 ---
+import Heading from '../components/ui/Heading.astro';
 import HeroBooking from '../components/HeroBooking.astro';
 import PomegranateLight from '../components/PomegranateLight.astro';
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Button from '../components/ui/Button.astro';
 
 import {services,directions} from '../data/site';
 ---
 <Layout home>
- <section class="hero hero-intro" aria-labelledby="hero-title">
+ <section class="hero hero-intro theme-deep" aria-labelledby="hero-title">
   <img class="hero-image" src="/images/pomegranate.webp" alt="Спелый гранат в направленном свете на винном фоне" width="1536" height="1024" fetchpriority="high"/>
   <PomegranateLight/>
   <div class="container"><div class="hero-content">
-   <h1 id="hero-title">Ваш проводник<br/> к осознанному питанию<br/> <em>и хорошему самочувствию</em></h1>
+   <Heading as="h1" id="hero-title">Ваш проводник<br/> к осознанному питанию<br/> <em>и хорошему самочувствию</em></Heading>
    <div class="hero-approach">
     <p>Системный и персонализированный подход.</p>
     <p>Индивидуальные консультации и сопровождение.</p>
@@ -24,44 +27,42 @@ import {services,directions} from '../data/site';
    </dl>
   </div></div>
  </section>
- <section class="section" id="directions"><div class="container"><div class="section-top" data-reveal><span class="eyebrow">С ЧЕМ Я ПОМОГАЮ</span><h2>За каждым запросом —<br/><em>целая история.</em></h2></div><div class="directions-grid">{directions.map(d=><article class="direction" data-reveal><div class="direction-head"><Icon name={d.icon} size={40}/></div><h3>{d.name}</h3><p>{d.text}</p></article>)}</div></div></section>
- <section class="section work-formats" id="formats" aria-labelledby="formats-title">
+ <section class="section" id="directions"><div class="container"><div class="section-top" data-reveal><span class="eyebrow">С ЧЕМ Я ПОМОГАЮ</span><Heading as="h2">За каждым запросом —<br/><em>целая история.</em></Heading></div><div class="directions-grid">{directions.map(d=><article class="direction" data-reveal><div class="direction-head"><Icon name={d.icon} size={40}/></div><Heading as="h3">{d.name}</Heading><p>{d.text}</p></article>)}</div></div></section>
+ <section class="section work-formats theme-wine" id="formats" aria-labelledby="formats-title">
   <div class="container">
-   <div class="section-top formats-heading" data-reveal><h2 id="formats-title">Услуги</h2></div>
+   <div class="section-top formats-heading" data-reveal><Heading as="h2" id="formats-title">Услуги</Heading></div>
    <div class="format-grid">
-    {services.map(s => <a class="format-card" href={`/services/#${s.id}`} aria-labelledby={`format-${s.id}`}>
-     <div class="format-card-heading"><h3 id={`format-${s.id}`}>{s.name}</h3>{s.id === 'program' && <span class="service-badge">Популярный выбор</span>}</div>
-     <p class="format-description">{s.description}</p>
-     <p class="format-duration">{s.duration}</p>
-     <div class="format-card-action"><span class="price">{s.price}<small>BYN</small></span><span class="format-more">Подробнее <span aria-hidden="true">↗</span></span></div>
-    </a>)}
+    {services.map(service => <ServiceCard service={service}/>)}
    </div>
-   <div class="all-services"><a class="button button-light" href="/services/">Все услуги</a></div>
+   <div class="all-services"><Button variant="light" href="/services/">Все услуги</Button></div>
   </div>
  </section>
 </Layout>
 
 <style>
- .format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
- .format-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid var(--line);transition:background .25s,border-color .25s}
- .format-card:hover,.format-card:focus-visible{background:#dca6b312;border-color:var(--pink)}
- .format-card,.format-card *{cursor:pointer}
- .format-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
- .format-card-heading h3{min-width:0}
- .format-card-heading .service-badge{position:absolute;bottom:calc(100% + 1px);right:-1px;border-radius:0}
- .format-card h3{font-size:32px;line-height:1.1}
- .format-description{margin-top:20px;color:var(--muted);font-size:16px}
- .format-duration{margin-top:12px;margin-bottom:20px;color:var(--pink);font-size:14px}
- .format-card-action{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-top:auto}
- .format-more{display:inline-flex;align-items:center;gap:12px;font-size:14px;white-space:nowrap;transition:color .25s}
- .format-more span{font-size:22px;line-height:1;transition:transform .25s}
- .format-card:hover .format-more,.format-card:focus-visible .format-more{color:var(--pink)}
- .format-card:hover .format-more span,.format-card:focus-visible .format-more span{transform:translate(2px,-2px)}
- .all-services{display:flex;justify-content:flex-start;margin-top:40px}
- .all-services .button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:220px;min-height:56px;padding:14px 12px;border:0;border-radius:2px;background:var(--white);color:var(--wine);font-size:14px;font-weight:500;line-height:1.5;transition:background .2s,transform .2s}
- .all-services .button:hover{background:#fff;transform:translateY(-2px)}
- @media(prefers-reduced-motion:reduce){.all-services .button{transition:none}.all-services .button:hover{transform:none}}
- @media(max-width:600px){.format-grid{grid-template-columns:1fr;gap:20px}.format-card{padding:24px}.format-card h3{font-size:28px}.format-card-action .price small{display:inline;margin-left:6px}.all-services{margin-top:32px}}
- @media(max-width:960px){.format-card-heading{flex-direction:column;width:100%}}
- @media(max-width:600px){.format-card:has(.service-badge){margin-top:28px}}
+.formats-heading {
+ display: block;
+}
+.all-services :global(.button) {
+ min-width: 220px;
+}
+.format-grid {
+ display: grid;
+ grid-template-columns: repeat(2,minmax(0,1fr));
+ gap: var(--space-7);
+}
+.all-services {
+ display: flex;
+ justify-content: flex-start;
+ margin-top: var(--space-10);
+}
+@media(max-width:600px) {
+ .format-grid {
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+ }
+ .all-services {
+  margin-top: var(--space-8);
+ }
+}
 </style>

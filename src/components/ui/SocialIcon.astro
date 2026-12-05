@@ -1,0 +1,6 @@
+---
+import {socialIconPaths} from '../../data/social-icons';
+interface Props { name: string; size?: number }
+const {name,size=26}=Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d={socialIconPaths[name.toLowerCase()]} transform={name==='Telegram'?'translate(1 1) scale(.93)':undefined}/></svg>
